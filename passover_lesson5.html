@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיעור אנגלית – Passover Unit | Lesson 5 of 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root{--bg:#0f1117;--surface:#1a1d27;--card:#21253a;--accent:#e8a020;--accent2:#c0392b;--green:#43d98c;--red:#ff5c5c;--blue:#6c63ff;--text:#e8eaf0;--muted:#8b90a7;--border:#2e3350;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,0.4);}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;}
+    header{background:linear-gradient(135deg,#1a0f17,#1a0a10);border-bottom:2px solid var(--accent);padding:0 2rem;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:64px;}
+    .logo{display:flex;align-items:center;gap:.8rem;font-size:1rem;font-weight:700;}
+    .logo-badge{background:var(--accent);color:#000;font-size:.72rem;font-weight:800;padding:.15rem .55rem;border-radius:20px;}
+    .unit-badge{background:rgba(232,160,32,.15);border:1px solid var(--accent);color:var(--accent);font-size:.78rem;font-weight:600;padding:.2rem .7rem;border-radius:20px;}
+    .teacher-toggle{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);cursor:pointer;background:var(--card);border:1px solid var(--border);border-radius:30px;padding:.35rem .9rem;transition:all .2s;}
+    .teacher-toggle:hover{border-color:var(--accent);color:var(--text);}
+    .teacher-toggle .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);transition:background .2s;}
+    .teacher-toggle.active .dot{background:var(--green);}
+    .teacher-toggle.active{border-color:var(--green);color:var(--green);}
+    .unit-strip{background:#120a10;border-bottom:1px solid var(--border);padding:.45rem 2rem;display:flex;align-items:center;gap:1rem;font-size:.8rem;color:var(--muted);direction:rtl;}
+    .unit-lessons{display:flex;gap:.4rem;margin-right:auto;}
+    .unit-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;border:2px solid var(--border);color:var(--muted);}
+    .unit-dot.current{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,.1);}
+    .unit-dot.done{border-color:var(--green);color:var(--green);background:rgba(67,217,140,.1);}
+    .progress-wrap{background:var(--surface);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:flex;align-items:center;gap:1rem;}
+    .progress-bar-outer{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+    .progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .5s ease;width:0%;}
+    .progress-label{font-size:.8rem;color:var(--muted);white-space:nowrap;direction:rtl;}
+    .tabs{display:flex;gap:.3rem;padding:1rem 2rem 0;border-bottom:1px solid var(--border);overflow-x:auto;}
+    .tab-btn{background:none;border:none;color:var(--muted);padding:.55rem 1.1rem;border-radius:var(--radius) var(--radius) 0 0;cursor:pointer;font-size:.9rem;font-weight:600;border:1px solid transparent;border-bottom:none;transition:all .2s;white-space:nowrap;}
+    .tab-btn:hover{color:var(--text);background:var(--card);}
+    .tab-btn.active{color:var(--accent);background:var(--card);border-color:var(--border);border-bottom-color:var(--card);margin-bottom:-1px;}
+    .tab-btn .num{display:inline-block;background:var(--border);border-radius:20px;padding:0 .45rem;font-size:.72rem;margin-left:.4rem;}
+    .tab-btn.done .num{background:var(--green);color:#000;}
+    main{max-width:860px;margin:0 auto;padding:2rem;}
+    .section{display:none;}.section.active{display:block;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow);}
+    .card-title{font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+    .instr-he{font-size:.85rem;color:var(--muted);direction:rtl;text-align:right;margin-bottom:.4rem;background:rgba(232,160,32,.06);border-right:3px solid var(--accent);padding:.5rem .8rem;border-radius:0 8px 8px 0;}
+    .instr-tip{font-size:.8rem;color:var(--muted);direction:rtl;text-align:right;margin-bottom:1.2rem;}
+    .passage{font-size:.97rem;line-height:1.9;color:#cdd0e0;}
+    .passage p{margin-bottom:1rem;}
+    .highlight{background:rgba(232,160,32,.18);border-radius:4px;padding:0 3px;cursor:help;border-bottom:1px dashed var(--accent);transition:background .2s;}
+    .highlight:hover{background:rgba(232,160,32,.35);}
+    .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+    .vocab-card{perspective:800px;height:140px;cursor:pointer;}
+    .vocab-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s;}
+    .vocab-card.flipped .vocab-inner{transform:rotateY(180deg);}
+    .vocab-front,.vocab-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:1rem;display:flex;flex-direction:column;justify-content:center;}
+    .vocab-front{background:linear-gradient(135deg,#1a1020,#200a10);border:1px solid var(--border);}
+    .vocab-back{background:linear-gradient(135deg,#1a2020,#0a1a20);border:1px solid var(--accent);transform:rotateY(180deg);}
+    .vocab-word{font-size:1.1rem;font-weight:700;color:var(--accent);}
+    .vocab-pos{font-size:.75rem;color:var(--muted);margin-top:.2rem;}
+    .vocab-hint{font-size:.78rem;color:var(--muted);margin-top:.5rem;}
+    .vocab-def{font-size:.85rem;color:var(--text);line-height:1.5;}
+    .vocab-example{font-size:.78rem;color:var(--muted);margin-top:.5rem;font-style:italic;}
+    .flip-hint{font-size:.72rem;color:var(--muted);text-align:right;margin-top:.4rem;}
+    .question-block{margin-bottom:1.6rem;}
+    .question-text{font-size:.97rem;font-weight:600;margin-bottom:.8rem;}
+    .question-num{display:inline-block;background:var(--accent);color:#000;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:.8rem;margin-right:.5rem;}
+    .options{display:flex;flex-direction:column;gap:.5rem;}
+    .option-btn{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;text-align:left;cursor:pointer;color:var(--text);font-size:.92rem;transition:all .2s;display:flex;align-items:center;gap:.7rem;}
+    .option-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(232,160,32,.08);}
+    .option-btn.correct{border-color:var(--green);background:rgba(67,217,140,.12);color:var(--green);}
+    .option-btn.wrong{border-color:var(--red);background:rgba(255,92,92,.12);color:var(--red);}
+    .option-btn:disabled{cursor:default;}
+    .option-letter{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0;}
+    .feedback-msg{margin-top:.6rem;padding:.6rem .9rem;border-radius:8px;font-size:.88rem;display:none;}
+    .feedback-msg.show{display:block;}
+    .feedback-msg.correct{background:rgba(67,217,140,.1);color:var(--green);border:1px solid rgba(67,217,140,.3);}
+    .feedback-msg.wrong{background:rgba(255,92,92,.1);color:var(--red);border:1px solid rgba(255,92,92,.3);}
+    /* Four Children activity */
+    .children-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;}
+    .child-card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:all .2s;}
+    .child-card:hover{border-color:var(--accent);}
+    .child-card.selected{border-color:var(--accent);background:rgba(232,160,32,.08);}
+    .child-card.correct-match{border-color:var(--green);background:rgba(67,217,140,.1);}
+    .child-card.wrong-match{border-color:var(--red);background:rgba(255,92,92,.1);}
+    .child-name{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;}
+    .child-desc{font-size:.85rem;color:var(--muted);}
+    .response-bank{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.2rem;}
+    .response-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;font-size:.88rem;cursor:pointer;transition:all .2s;}
+    .response-item:hover{border-color:var(--accent);}
+    .response-item.selected{border-color:var(--accent);background:rgba(232,160,32,.08);}
+    .fitb-sentence{font-size:.97rem;line-height:2.4;color:#cdd0e0;margin-bottom:.8rem;}
+    .blank-input{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.25rem .6rem;color:var(--text);font-size:.95rem;width:160px;text-align:center;transition:border-color .2s;outline:none;}
+    .blank-input:focus{border-color:var(--accent);}
+    .blank-input.correct{border-color:var(--green);background:rgba(67,217,140,.1);}
+    .blank-input.wrong{border-color:var(--red);background:rgba(255,92,92,.1);}
+    .score-box{background:linear-gradient(135deg,#1e2238,#252a45);border:1px solid var(--accent);border-radius:var(--radius);padding:1.4rem;text-align:center;margin-top:1.2rem;display:none;}
+    .score-box.show{display:block;}
+    .score-big{font-size:3rem;font-weight:800;color:var(--accent);}
+    .score-label{color:var(--muted);font-size:.9rem;margin-top:.3rem;}
+    .teacher-panel{background:rgba(67,217,140,.05);border:1px solid rgba(67,217,140,.25);border-radius:var(--radius);padding:1.2rem 1.4rem;margin-bottom:1.4rem;display:none;}
+    .teacher-panel.show{display:block;}
+    .teacher-panel h4{color:var(--green);margin-bottom:.8rem;font-size:.95rem;}
+    .answer-key{font-size:.88rem;color:#b0e0c8;line-height:1.8;}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+    .btn-primary{background:var(--accent);color:#000;}
+    .btn-primary:hover{background:#f0b030;transform:translateY(-1px);}
+    .btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+    .btn-secondary:hover{border-color:var(--accent);}
+    .btn-group{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem;}
+    .discussion-q{background:var(--surface);border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.9rem;font-size:.95rem;}
+    .level-badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.15rem .55rem;border-radius:20px;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px;}
+    .recall{background:rgba(108,99,255,.2);color:#a09fff;}
+    .analysis{background:rgba(232,160,32,.2);color:var(--accent);}
+    .evaluate{background:rgba(192,57,43,.2);color:#e07060;}
+    .create{background:rgba(67,217,140,.2);color:var(--green);}
+    /* FINAL PROJECT */
+    .final-project-box{background:linear-gradient(135deg,#1a1020,#1a0a20);border:2px solid var(--accent);border-radius:var(--radius);padding:2rem;margin-bottom:1.4rem;}
+    .final-project-title{font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:.5rem;text-align:center;}
+    .final-project-subtitle{font-size:.9rem;color:var(--muted);text-align:center;margin-bottom:1.5rem;direction:rtl;}
+    .final-rubric{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.5rem;}
+    .rubric-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;}
+    .rubric-title{font-size:.82rem;font-weight:700;color:var(--accent);margin-bottom:.3rem;}
+    .rubric-desc{font-size:.78rem;color:var(--muted);}
+    .final-textarea{width:100%;min-height:220px;background:var(--card);border:2px solid var(--border);border-radius:12px;padding:1.2rem;color:var(--text);font-size:.95rem;font-family:inherit;line-height:1.8;resize:vertical;outline:none;transition:border-color .2s;}
+    .final-textarea:focus{border-color:var(--accent);}
+    .word-count-bar{font-size:.78rem;color:var(--muted);margin-top:.5rem;text-align:right;}
+    .completion-banner{background:linear-gradient(135deg,#1a2a10,#1e3010);border:2px solid var(--green);border-radius:var(--radius);padding:2rem;text-align:center;margin-bottom:1.4rem;display:none;}
+    .completion-banner.show{display:block;}
+    .completion-banner h2{color:var(--green);font-size:1.5rem;margin-bottom:.5rem;}
+    .unit-complete-box{background:linear-gradient(135deg,#1a1a2a,#1e1e3a);border:2px solid var(--accent);border-radius:var(--radius);padding:2rem;margin-top:1.4rem;text-align:center;}
+    .unit-complete-title{font-size:1.4rem;font-weight:800;color:var(--accent);margin-bottom:.5rem;}
+    .tooltip-box{position:fixed;background:#1e2238;border:1px solid var(--accent);border-radius:10px;padding:.6rem .9rem;max-width:260px;font-size:.85rem;pointer-events:none;opacity:0;transition:opacity .15s;z-index:9999;box-shadow:var(--shadow);}
+    .tooltip-box.visible{opacity:1;}
+    .tooltip-word{font-weight:700;color:var(--accent);margin-bottom:.25rem;}
+    @media(max-width:600px){main{padding:1rem;}header{padding:0 1rem;}.children-grid{grid-template-columns:1fr;}.final-rubric{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span style="color:var(--text)">שיעור אנגלית</span><span style="color:var(--muted)">·</span>
+    <span style="color:var(--accent)">Passover Unit</span>
+    <span class="logo-badge">שיעור 5 / 5 — סיום יחידה</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <span class="unit-badge">B2 / C1</span>
+    <div class="teacher-toggle" id="teacherToggle" onclick="toggleTeacher()"><div class="dot"></div><span id="teacherLabel">מצב מורה</span></div>
+  </div>
+</header>
+<div class="unit-strip">
+  <span>יחידת הוראה: <strong style="color:var(--accent)">Passover — Freedom, Values & Tradition</strong></span>
+  <div class="unit-lessons">
+    <div class="unit-dot done">1</div><div class="unit-dot done">2</div><div class="unit-dot done">3</div>
+    <div class="unit-dot done">4</div><div class="unit-dot current">5</div>
+  </div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 6 חלקים הושלמו</div>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showSection(0,this)" id="tab0">📖 קריאה <span class="num" id="n0">1</span></button>
+  <button class="tab-btn" onclick="showSection(1,this)" id="tab1">🃏 אוצר מילים <span class="num" id="n1">2</span></button>
+  <button class="tab-btn" onclick="showSection(2,this)" id="tab2">✅ הבנת הנקרא <span class="num" id="n2">3</span></button>
+  <button class="tab-btn" onclick="showSection(3,this)" id="tab3">👦 ארבעת הבנים <span class="num" id="n3">4</span></button>
+  <button class="tab-btn" onclick="showSection(4,this)" id="tab4">✏️ השלמת מילים <span class="num" id="n4">5</span></button>
+  <button class="tab-btn" onclick="showSection(5,this)" id="tab5">🏆 תוצר סופי <span class="num" id="n5">6</span></button>
+</div>
+<main>
+
+<!-- SECTION 0: READING -->
+<div class="section active" id="sec0">
+  <div class="card">
+    <div class="card-title"><span>📖</span> קטע קריאה — Lesson 5: The Haggadah — Storytelling, Memory & Legacy</div>
+    <div class="instr-he">נושא השיעור: <strong style="color:var(--text)">ההגדה כספרות</strong> | נרטיב, זיכרון קולקטיבי, ומשמעות לכל דור</div>
+    <div class="instr-tip">💡 העבר את העכבר מעל <span style="border-bottom:1px dashed var(--accent);color:var(--accent)">מילים מסומנות</span> לקבלת הגדרה מיידית</div>
+    <div class="passage">
+      <p>The Haggadah — meaning "the telling" in Hebrew — is one of the most widely read texts in Jewish tradition. Used at the Passover Seder, it is not a single, fixed document, but a <span class="highlight" data-word="compilation" data-def="a thing, especially a book or record, compiled from various sources">compilation</span> of prayers, stories, songs, and commentary that has evolved over more than two thousand years. More than 3,500 different versions of the Haggadah exist today, ranging from traditional Orthodox editions to modern feminist, environmental, and social justice <span class="highlight" data-word="adaptations" data-def="the process of changing something to suit different conditions or purposes">adaptations</span>.</p>
+      <p>At its heart, the Haggadah is a work of <span class="highlight" data-word="pedagogy" data-def="the method and practice of teaching; the art of education">pedagogy</span> — it is designed to teach. Its structure is built around questions: the youngest child at the table asks the famous "Four Questions," beginning with "Why is this night different from all other nights?" This technique of learning through questioning reflects a deep belief in the power of <span class="highlight" data-word="dialogue" data-def="a discussion between two or more people or groups">dialogue</span> and <span class="highlight" data-word="inquiry" data-def="an act of asking for information; a process of investigation">inquiry</span> as tools for understanding.</p>
+      <p>One of the most powerful passages in the Haggadah describes four types of children: the wise, the wicked, the simple, and the one who does not know how to ask. Each child represents a different relationship to knowledge, tradition, and identity. The Haggadah's response to each child is different — <span class="highlight" data-word="tailored" data-def="made or adapted for a particular purpose or person">tailored</span> to their level and their needs. This is, in essence, a model of <span class="highlight" data-word="differentiated instruction" data-def="a teaching approach that adapts content and methods to meet individual students' needs">differentiated instruction</span> — the idea that good teaching meets each learner where they are.</p>
+      <p>Perhaps the most remarkable quality of the Haggadah is its <span class="highlight" data-word="resilience" data-def="the capacity to recover quickly from difficulties; the ability to endure">resilience</span>. It has been read in times of war and peace, in palaces and in concentration camps, in dozens of languages and on every continent. Each generation adds its own <span class="highlight" data-word="interpretation" data-def="the action of explaining the meaning of something; a particular understanding">interpretation</span> and its own voice. The Haggadah does not simply <span class="highlight" data-word="transmit" data-def="to pass something from one person or place to another; to send or convey">transmit</span> history — it invites every reader to become part of the story.</p>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp0">
+    <h4>🎓 הערות מורה — קריאה</h4>
+    <div class="answer-key">
+      <strong>נושא:</strong> ההגדה כספרות, כפדגוגיה, וכמסמך חי<br><br>
+      <strong>שאלת חימום:</strong> "Have you ever read or heard the Haggadah? What do you remember about it?"<br><br>
+      <strong>נקודה ספרותית:</strong> הטקסט מציג את ההגדה כמודל לדיפרנציאציה — ארבעת הבנים. זה קשר מצוין לנושאי חינוך.<br><br>
+      <strong>הכנה לתוצר:</strong> שיעור זה מוביל ישירות לתוצר הסופי — כתיבת פסקה להגדה מודרנית אישית.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="window.location.href='passover_lesson4.html'">→ חזרה לשיעור 4</button>
+    <button class="btn btn-primary" onclick="markDone(0); showSection(1, document.getElementById('tab1'))">הבא: אוצר מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 1: VOCABULARY -->
+<div class="section" id="sec1">
+  <div class="card">
+    <div class="card-title"><span>🃏</span> אוצר מילים — 10 מילות מפתח</div>
+    <div class="instr-he">10 מילים מרכזיות מהטקסט ברמה B2–C1</div>
+    <div class="instr-tip">💡 לחץ על כל כרטיסייה לגילוי ההגדרה ומשפט לדוגמה</div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+  <div class="teacher-panel" id="tp1">
+    <h4>🎓 הערות מורה — אוצר מילים</h4>
+    <div class="answer-key">
+      <strong>הגייה:</strong> pedagogy /ˈped.ə.ɡɒdʒ.i/ | compilation /ˌkɒm.pɪˈleɪ.ʃən/ | resilience /rɪˈzɪl.i.əns/ | differentiated /ˌdɪf.ərˈen.ʃi.eɪ.tɪd/<br><br>
+      <strong>פעילות:</strong> בקש מהתלמידים לבחור 3 מילים שמתארות את ההגדה ולהסביר מדוע.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(0, document.getElementById('tab0'))">→ חזרה לקריאה</button>
+    <button class="btn btn-primary" onclick="markDone(1); showSection(2, document.getElementById('tab2'))">הבא: הבנת הנקרא ←</button>
+  </div>
+</div>
+
+<!-- SECTION 2: COMPREHENSION -->
+<div class="section" id="sec2">
+  <div class="card">
+    <div class="card-title"><span>✅</span> שאלות הבנת הנקרא</div>
+    <div class="instr-he">6 שאלות בחירה מרובה על הטקסט</div>
+    <div class="instr-tip">💡 בחר תשובה — תקבל פידבק מיידי</div>
+    <div id="quizContainer"></div>
+    <div class="score-box" id="scoreBox"><div class="score-big" id="scoreBig"></div><div class="score-label" id="scoreLabel"></div></div>
+  </div>
+  <div class="teacher-panel" id="tp2">
+    <h4>🎓 הערות מורה — הבנת הנקרא</h4>
+    <div class="answer-key" id="answerKey2"></div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(1, document.getElementById('tab1'))">→ חזרה לאוצר מילים</button>
+    <button class="btn btn-primary" onclick="markDone(2); showSection(3, document.getElementById('tab3'))">הבא: ארבעת הבנים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 3: FOUR CHILDREN MATCHING -->
+<div class="section" id="sec3">
+  <div class="card">
+    <div class="card-title"><span>👦</span> ארבעת הבנים — The Four Children</div>
+    <div class="instr-he">התאם כל ילד לתיאורו ולתגובת ההגדה אליו</div>
+    <div class="instr-tip">💡 לחץ על ילד, ואז לחץ על התגובה המתאימה לו</div>
+    <div class="children-grid" id="childrenGrid"></div>
+    <div style="font-size:.9rem;font-weight:700;color:var(--accent);margin-bottom:.7rem">תגובות ההגדה — לחץ על ילד ואז על התגובה המתאימה:</div>
+    <div class="response-bank" id="responseBankEl"></div>
+    <div class="score-box" id="childScoreBox"><div class="score-big" id="childScoreBig"></div><div class="score-label" id="childScoreLabel"></div></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkChildren()">בדוק התאמה</button>
+      <button class="btn btn-secondary" onclick="resetChildren()">אפס</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp3">
+    <h4>🎓 הערות מורה — ארבעת הבנים</h4>
+    <div class="answer-key">
+      <strong>התאמות נכונות:</strong><br>
+      🧠 The Wise Child → "Teach him all the laws of Passover in full detail."<br>
+      😈 The Wicked Child → "Because of what God did for me — not for you, who would not have been saved."<br>
+      😐 The Simple Child → "Tell him simply: With a strong hand God brought us out of Egypt."<br>
+      🤷 The Child Who Cannot Ask → "You must open the conversation for him."<br><br>
+      <strong>דיון:</strong> "Which child do you identify with most? Can a person be different children at different times in their life?"
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(2, document.getElementById('tab2'))">→ חזרה להבנת הנקרא</button>
+    <button class="btn btn-primary" onclick="markDone(3); showSection(4, document.getElementById('tab4'))">הבא: השלמת מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 4: FILL IN THE BLANK -->
+<div class="section" id="sec4">
+  <div class="card">
+    <div class="card-title"><span>✏️</span> השלמת מילים</div>
+    <div class="instr-he">השלם כל משפט עם המילה המתאימה מבנק המילים</div>
+    <div class="instr-tip">💡 כתוב את המילה בדיוק כפי שהיא מופיעה בבנק</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.2rem;margin-bottom:1.4rem;font-size:.9rem;color:var(--muted);">
+      <strong style="color:var(--text);">בנק מילים:</strong>&nbsp;
+      <span style="color:var(--accent)">compilation &nbsp;·&nbsp; pedagogy &nbsp;·&nbsp; dialogue &nbsp;·&nbsp; tailored &nbsp;·&nbsp; resilience &nbsp;·&nbsp; transmit &nbsp;·&nbsp; interpretation &nbsp;·&nbsp; inquiry</span>
+    </div>
+    <div id="fitbContainer"></div>
+    <div class="score-box" id="fitbScoreBox"><div class="score-big" id="fitbScoreBig"></div><div class="score-label" id="fitbScoreLabel"></div></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkFitb()">בדוק תשובות</button>
+      <button class="btn btn-secondary" onclick="resetFitb()">אפס</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp4">
+    <h4>🎓 הערות מורה — השלמת מילים</h4>
+    <div class="answer-key">
+      <strong>תשובות:</strong> 1. compilation &nbsp;2. pedagogy &nbsp;3. inquiry &nbsp;4. dialogue &nbsp;5. tailored &nbsp;6. resilience &nbsp;7. transmit &nbsp;8. interpretation
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(3, document.getElementById('tab3'))">→ חזרה לארבעת הבנים</button>
+    <button class="btn btn-primary" onclick="markDone(4); showSection(5, document.getElementById('tab5'))">הבא: תוצר סופי ←</button>
+  </div>
+</div>
+
+<!-- SECTION 5: FINAL PROJECT -->
+<div class="section" id="sec5">
+  <div class="final-project-box">
+    <div class="final-project-title">🏆 תוצר סופי — My Modern Haggadah</div>
+    <div class="final-project-subtitle">כתיבת פסקה להגדה מודרנית אישית — "What does freedom mean to me today?"</div>
+    <div class="final-rubric">
+      <div class="rubric-item"><div class="rubric-title">📝 Content (תוכן)</div><div class="rubric-desc">Connect Passover themes to your own life or the modern world. Be specific and personal.</div></div>
+      <div class="rubric-item"><div class="rubric-title">📚 Vocabulary (שפה)</div><div class="rubric-desc">Use at least <strong>5 vocabulary words</strong> from the unit (any lesson).</div></div>
+      <div class="rubric-item"><div class="rubric-title">🏗️ Structure (מבנה)</div><div class="rubric-desc">Clear opening statement → supporting ideas → strong conclusion. 150–200 words.</div></div>
+      <div class="rubric-item"><div class="rubric-title">💡 Originality (מקוריות)</div><div class="rubric-desc">Add your own voice — a personal memory, a modern example, or a creative image.</div></div>
+    </div>
+    <div style="background:rgba(232,160,32,.08);border:1px solid var(--accent);border-radius:12px;padding:1.2rem;margin-bottom:1.4rem;">
+      <div style="font-size:.95rem;font-weight:700;color:var(--accent);margin-bottom:.7rem">✍️ Writing Prompt:</div>
+      <div style="font-size:.95rem;color:var(--text);line-height:1.8">
+        The Haggadah says: <em>"In every generation, each person is obligated to see themselves as if they personally left Egypt."</em><br><br>
+        Write your own paragraph for a <strong>Modern Haggadah</strong>. Answer the question: <strong>What does freedom mean to me today?</strong><br><br>
+        You may write about: personal freedom, freedom from fear or prejudice, the freedom to choose your identity, or the responsibility to help others who are not free. Use the themes, vocabulary, and ideas from this unit.
+      </div>
+    </div>
+    <div style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;direction:rtl;text-align:right;">
+      <strong style="color:var(--accent)">💡 טיפים לתוצר הסופי:</strong>
+      <ul style="padding-right:1.2rem;margin-top:.4rem">
+        <li>פתח עם משפט חזק שמגדיר מה חירות אומרת לך</li>
+        <li>השתמש ב-5 מילים לפחות מהיחידה כולה (כל שיעור)</li>
+        <li>הוסף דוגמה אישית או עכשווית</li>
+        <li>סיים עם משפט שמחבר בין העבר לעתיד</li>
+        <li>כתוב 150–200 מילים</li>
+      </ul>
+    </div>
+    <textarea class="final-textarea" id="finalWritingArea" placeholder="Write your Modern Haggadah paragraph here (150–200 words)..." oninput="updateFinalWordCount()"></textarea>
+    <div class="word-count-bar" id="finalWordCount">מילים: 0 / 150–200</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>💬</span> שאלות לדיון — Bloom's Taxonomy</div>
+    <div class="instr-he">8 שאלות דיון סיכום — מסכמות את כל היחידה</div>
+    <div class="instr-tip">💡 שאלות אלו מסכמות את כל 5 השיעורים</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>What is the Haggadah, and what is its main purpose at the Seder?</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>Name the four children described in the Haggadah and explain what each one represents.</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>The text says the Haggadah is a model of "differentiated instruction." What does this mean? How does it apply to modern teaching?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>Looking back at all five lessons: what is the central theme that connects them all? How does each lesson add a new layer to this theme?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>The Haggadah has survived for over 2,000 years and continues to be rewritten. What makes a text "resilient"? What other texts or stories do you think will survive for 2,000 more years?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>"The Haggadah does not simply transmit history — it invites every reader to become part of the story." Do you think this is the best way to teach history? Why or why not?</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>If you were to add a "fifth child" to the Haggadah — one that represents a modern type of learner or person — who would it be? Describe their character and write the Haggadah's response to them.</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Design the cover of your Modern Haggadah. Describe the image, the title, and the subtitle. What message would you want readers to feel before they even open the book?</div>
+  </div>
+  <div class="teacher-panel" id="tp5">
+    <h4>🎓 הערות מורה — תוצר סופי</h4>
+    <div class="answer-key">
+      <strong>הערכת התוצר הסופי:</strong><br>
+      Content: Does the student connect Passover themes to personal/modern experience? (25 pts)<br>
+      Vocabulary: Are 5+ unit words used correctly and naturally? (25 pts)<br>
+      Structure: Is there a clear opening, development, and conclusion? (25 pts)<br>
+      Originality: Does the student add their own voice and perspective? (25 pts)<br><br>
+      <strong>הצגה:</strong> בקש מכל תלמיד לקרוא את הפסקה שלו בקול. צרו "הגדה כיתתית" על ידי איסוף כל הפסקות.<br><br>
+      <strong>הרחבה:</strong> ניתן לאסוף את כל הפסקות ולהדפיסן כ"הגדה של הכיתה" — תוצר מוחשי ומרגש.
+    </div>
+  </div>
+  <div class="completion-banner" id="completionBanner">
+    <h2>🎉 סיימת את כל יחידת הפסח!</h2>
+    <p style="direction:rtl;margin-bottom:1rem">כל הכבוד — השלמת 5 שיעורים מלאים ביחידת Passover: Freedom, Values & Tradition</p>
+    <div class="unit-complete-box">
+      <div class="unit-complete-title">🏆 יחידת הוראה הושלמה!</div>
+      <div style="color:var(--muted);font-size:.9rem;margin:.8rem 0;direction:rtl">
+        עברת דרך: מהות פסח · עשר המכות · משה · עבדות מודרנית · ההגדה כספרות<br>
+        למדת 50 מילים חדשות ברמה B2–C1 · כתבת 5 פסקות · השתתפת בדיונים עמוקים
+      </div>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem">
+        <a href="passover_lesson1.html" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);color:var(--text);font-weight:600;font-size:.9rem;padding:.6rem 1.2rem;border-radius:10px;text-decoration:none;border:1px solid var(--border)">← חזור לשיעור 1</a>
+      </div>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(4, document.getElementById('tab4'))">→ חזרה להשלמת מילים</button>
+    <button class="btn btn-primary" onclick="markDone(5); document.getElementById('completionBanner').classList.add('show'); document.getElementById('completionBanner').scrollIntoView({behavior:'smooth'})">✓ סיים יחידה</button>
+  </div>
+</div>
+</main>
+<div class="tooltip-box" id="tooltip"><div class="tooltip-word" id="ttWord"></div><div class="tooltip-def" id="ttDef"></div></div>
+<script>
+let teacherMode=false;
+const done=[false,false,false,false,false,false];
+function toggleTeacher(){teacherMode=!teacherMode;document.getElementById('teacherToggle').classList.toggle('active',teacherMode);document.getElementById('teacherLabel').textContent=teacherMode?'מצב מורה פעיל ✓':'מצב מורה';document.querySelectorAll('.teacher-panel').forEach(p=>p.classList.toggle('show',teacherMode));}
+function showSection(idx,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('sec'+idx).classList.add('active');btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function markDone(idx){done[idx]=true;const count=done.filter(Boolean).length;document.getElementById('progressBar').style.width=(count/done.length*100)+'%';document.getElementById('progressLabel').textContent=count+' / '+done.length+' חלקים הושלמו';document.getElementById('n'+idx).textContent='✓';document.getElementById('tab'+idx).classList.add('done');}
+const tooltip=document.getElementById('tooltip');
+document.querySelectorAll('.highlight').forEach(el=>{el.addEventListener('mouseenter',()=>{document.getElementById('ttWord').textContent=el.dataset.word;document.getElementById('ttDef').textContent=el.dataset.def;tooltip.classList.add('visible');});el.addEventListener('mousemove',e=>{tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY-10)+'px';});el.addEventListener('mouseleave',()=>tooltip.classList.remove('visible'));});
+const vocab=[
+  {word:'compilation',pos:'noun',hint:'gathered from many sources',def:'A thing compiled from various sources; a collection.',ex:'"The Haggadah is a compilation of prayers, stories, and songs from many centuries."'},
+  {word:'adaptations',pos:'noun (plural)',hint:'changed versions',def:'Modified versions of something to suit different conditions or purposes.',ex:'"Modern adaptations of the Haggadah include feminist and environmental editions."'},
+  {word:'pedagogy',pos:'noun',hint:'the art of teaching',def:'The method and practice of teaching; the art and science of education.',ex:'"The Haggadah is a masterpiece of pedagogy — it teaches through questions and stories."'},
+  {word:'dialogue',pos:'noun',hint:'conversation between people',def:'A discussion between two or more people or groups.',ex:'"The Seder is built around dialogue — questions, answers, and debate."'},
+  {word:'inquiry',pos:'noun',hint:'asking questions to learn',def:'An act of asking for information; a process of investigation and questioning.',ex:'"The Four Questions reflect a tradition of learning through inquiry."'},
+  {word:'tailored',pos:'adjective',hint:'adapted for a specific person',def:'Made or adapted for a particular purpose or person.',ex:'"The Haggadah\'s response to each child is tailored to their level of understanding."'},
+  {word:'resilience',pos:'noun',hint:'ability to survive difficulty',def:'The capacity to recover quickly from difficulties; the ability to endure.',ex:'"The resilience of the Haggadah — surviving 2,000 years — is remarkable."'},
+  {word:'interpretation',pos:'noun',hint:'one\'s own understanding',def:'The action of explaining the meaning of something; a particular understanding.',ex:'"Each generation adds its own interpretation to the Passover story."'},
+  {word:'transmit',pos:'verb',hint:'pass on to others',def:'To pass something from one person or place to another; to send or convey.',ex:'"The Haggadah does not simply transmit history — it makes you part of it."'},
+  {word:'differentiated instruction',pos:'noun phrase',hint:'teaching adapted to each student',def:'A teaching approach that adapts content and methods to meet individual students\' needs.',ex:'"The four children model is an ancient example of differentiated instruction."'},
+];
+const grid=document.getElementById('vocabGrid');
+vocab.forEach(v=>{const card=document.createElement('div');card.className='vocab-card';card.innerHTML=`<div class="vocab-inner"><div class="vocab-front"><div class="vocab-word">${v.word}</div><div class="vocab-pos">${v.pos}</div><div class="vocab-hint">${v.hint}</div><div class="flip-hint">לחץ להפיכה ↻</div></div><div class="vocab-back"><div class="vocab-def">${v.def}</div><div class="vocab-example">${v.ex}</div></div></div>`;card.addEventListener('click',()=>card.classList.toggle('flipped'));grid.appendChild(card);});
+const questions=[
+  {q:'What does the word "Haggadah" mean in Hebrew?',opts:['The order','The telling','The freedom','The memory'],correct:1,explanation:'The text states: "The Haggadah — meaning \'the telling\' in Hebrew."'},
+  {q:'How many different versions of the Haggadah exist today?',opts:['More than 350','More than 3,500','More than 35,000','More than 300'],correct:1,explanation:'The text states: "More than 3,500 different versions of the Haggadah exist today."'},
+  {q:'What technique does the Haggadah use to teach?',opts:['Memorisation of facts','Learning through questioning and dialogue','Silent reading and reflection','Repetition of prayers'],correct:1,explanation:'The text states: "This technique of learning through questioning reflects a deep belief in the power of dialogue and inquiry."'},
+  {q:'What does the text say about the Haggadah\'s response to the four children?',opts:['It gives the same answer to all four','It ignores the wicked child','It is tailored to each child\'s level and needs','It only answers the wise child in full'],correct:2,explanation:'The text states: "The Haggadah\'s response to each child is different — tailored to their level and their needs."'},
+  {q:'According to the text, what is the most remarkable quality of the Haggadah?',opts:['Its beautiful illustrations','Its resilience — surviving and being read across centuries and continents','Its length and complexity','Its use of ancient Hebrew'],correct:1,explanation:'The text states: "Perhaps the most remarkable quality of the Haggadah is its resilience."'},
+  {q:'The text says the Haggadah "invites every reader to become part of the story." What does this mean?',opts:['Readers must memorise the entire text','The Haggadah is interactive — it asks readers to connect personally to the narrative','Readers must perform the Seder rituals','The Haggadah is written in the second person'],correct:1,explanation:'The text states the Haggadah "does not simply transmit history — it invites every reader to become part of the story."'},
+];
+let quizScore=0,quizAnswered=0;
+const container=document.getElementById('quizContainer'),answerKey=document.getElementById('answerKey2');
+let ansKeyHTML='<strong>מפתח תשובות:</strong><br>';
+const letters=['A','B','C','D'];
+questions.forEach((q,qi)=>{
+  ansKeyHTML+=`שאלה ${qi+1}: <strong>${letters[q.correct]}</strong> — ${q.explanation}<br><br>`;
+  const block=document.createElement('div');block.className='question-block';
+  block.innerHTML=`<div class="question-text"><span class="question-num">${qi+1}</span>${q.q}</div><div class="options" id="opts${qi}"></div><div class="feedback-msg" id="fb${qi}"></div>`;
+  container.appendChild(block);
+  const optsDiv=block.querySelector(`#opts${qi}`);
+  q.opts.forEach((opt,oi)=>{
+    const btn=document.createElement('button');btn.className='option-btn';
+    btn.innerHTML=`<span class="option-letter">${letters[oi]}</span>${opt}`;
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      optsDiv.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+      const fb=document.getElementById('fb'+qi);
+      if(oi===q.correct){btn.classList.add('correct');fb.textContent='✓ נכון! '+q.explanation;fb.className='feedback-msg show correct';quizScore++;}
+      else{btn.classList.add('wrong');optsDiv.querySelectorAll('.option-btn')[q.correct].classList.add('correct');fb.textContent='✗ לא מדויק. '+q.explanation;fb.className='feedback-msg show wrong';}
+      quizAnswered++;
+      if(quizAnswered===questions.length){const pct=Math.round(quizScore/questions.length*100);document.getElementById('scoreBig').textContent=quizScore+' / '+questions.length;document.getElementById('scoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 כדאי לחזור! ('+pct+'%)';document.getElementById('scoreBox').classList.add('show');}
+    });
+    optsDiv.appendChild(btn);
+  });
+});
+answerKey.innerHTML=ansKeyHTML;
+
+// Four Children Matching
+const children=[
+  {name:'🧠 The Wise Child',desc:'Asks detailed questions about the laws and meaning of Passover. Wants to understand everything.',key:'wise'},
+  {name:'😈 The Wicked Child',desc:'Asks "What does this service mean to you?" — separating himself from the community.',key:'wicked'},
+  {name:'😐 The Simple Child',desc:'Asks simply: "What is this?" — curious but without depth.',key:'simple'},
+  {name:'🤷 The Child Who Cannot Ask',desc:'Does not know how to ask at all — silent, perhaps overwhelmed or disconnected.',key:'cannot'},
+];
+const responses=[
+  {text:'"Teach him all the laws of Passover in full detail."',key:'wise'},
+  {text:'"Because of what God did for me — not for you, who would not have been saved."',key:'wicked'},
+  {text:'"Tell him simply: With a strong hand God brought us out of Egypt."',key:'simple'},
+  {text:'"You must open the conversation for him."',key:'cannot'},
+];
+let selectedChild=null;
+const childMatches={};
+function renderChildren(){
+  const grid=document.getElementById('childrenGrid');
+  grid.innerHTML='';
+  children.forEach((c,i)=>{
+    const card=document.createElement('div');card.className='child-card'+(selectedChild===i?' selected':'');
+    card.innerHTML=`<div class="child-name">${c.name}</div><div class="child-desc">${c.desc}</div>${childMatches[c.key]?'<div style="margin-top:.5rem;font-size:.78rem;color:var(--accent);font-style:italic">→ '+childMatches[c.key]+'</div>':''}`;
+    card.addEventListener('click',()=>{selectedChild=i;renderChildren();});
+    grid.appendChild(card);
+  });
+}
+function renderResponses(){
+  const bank=document.getElementById('responseBankEl');
+  bank.innerHTML='';
+  responses.forEach(r=>{
+    const el=document.createElement('div');el.className='response-item';el.textContent=r.text;
+    el.addEventListener('click',()=>{
+      if(selectedChild===null)return;
+      childMatches[children[selectedChild].key]=r.text;
+      childMatches[children[selectedChild].key+'_rkey']=r.key;
+      selectedChild=null;
+      renderChildren();
+    });
+    bank.appendChild(el);
+  });
+}
+function checkChildren(){
+  let correct=0;
+  children.forEach(c=>{
+    if(childMatches[c.key+'_rkey']===c.key)correct++;
+  });
+  const pct=Math.round(correct/children.length*100);
+  document.getElementById('childScoreBig').textContent=correct+' / '+children.length;
+  document.getElementById('childScoreLabel').textContent=pct>=75?'🌟 מצוין! ('+pct+'%)':pct>=50?'👍 כמעט! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';
+  document.getElementById('childScoreBox').classList.add('show');
+}
+function resetChildren(){Object.keys(childMatches).forEach(k=>delete childMatches[k]);selectedChild=null;renderChildren();document.getElementById('childScoreBox').classList.remove('show');}
+renderChildren();renderResponses();
+
+const fitbData=[
+  {before:'The Haggadah is a',blank:'compilation',after:'of prayers, songs, and stories gathered over two thousand years.'},
+  {before:'Its structure reflects a deep belief in',blank:'pedagogy',after:'— the idea that learning happens best through questions and stories.'},
+  {before:'The Four Questions encourage',blank:'inquiry',after:'— asking "why" rather than simply accepting tradition.'},
+  {before:'The Seder is built around',blank:'dialogue',after:'between family members of all ages and backgrounds.'},
+  {before:'The Haggadah\'s response to each child is',blank:'tailored',after:'to their level of understanding and their relationship to tradition.'},
+  {before:'The',blank:'resilience',after:'of the Haggadah — surviving wars, exile, and persecution — is remarkable.'},
+  {before:'The goal of the Seder is not simply to',blank:'transmit',after:'history, but to make every person feel part of the story.'},
+  {before:'Each generation adds its own',blank:'interpretation',after:'to the Passover story, keeping it alive and relevant.'},
+];
+const fitbCont=document.getElementById('fitbContainer');
+fitbData.forEach((item,i)=>{const p=document.createElement('div');p.className='fitb-sentence';p.innerHTML=`<strong>${i+1}.</strong> ${item.before} <input class="blank-input" id="fitb${i}" type="text" autocomplete="off" spellcheck="false" placeholder="..."> ${item.after}`;fitbCont.appendChild(p);});
+function checkFitb(){let correct=0;fitbData.forEach((item,i)=>{const inp=document.getElementById('fitb'+i);const val=inp.value.trim().toLowerCase();inp.classList.remove('correct','wrong');if(val===item.blank.toLowerCase()){inp.classList.add('correct');correct++;}else inp.classList.add('wrong');});const pct=Math.round(correct/fitbData.length*100);document.getElementById('fitbScoreBig').textContent=correct+' / '+fitbData.length;document.getElementById('fitbScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';document.getElementById('fitbScoreBox').classList.add('show');}
+function resetFitb(){fitbData.forEach((_,i)=>{const inp=document.getElementById('fitb'+i);inp.value='';inp.classList.remove('correct','wrong');});document.getElementById('fitbScoreBox').classList.remove('show');}
+function updateFinalWordCount(){const text=document.getElementById('finalWritingArea').value.trim();const count=text?text.split(/\s+/).length:0;const el=document.getElementById('finalWordCount');el.textContent='מילים: '+count+' / 150–200';el.style.color=(count>=150&&count<=220)?'var(--green)':count>220?'var(--red)':'var(--muted)';}
+</script>
+</body>
+</html>

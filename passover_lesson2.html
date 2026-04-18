@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיעור אנגלית – Passover Unit | Lesson 2 of 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #1a1d27; --card: #21253a;
+      --accent: #e8a020; --accent2: #c0392b;
+      --green: #43d98c; --red: #ff5c5c; --yellow: #ffd166; --blue: #6c63ff;
+      --text: #e8eaf0; --muted: #8b90a7; --border: #2e3350;
+      --radius: 14px; --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.7; }
+    header { background: linear-gradient(135deg,#1a1117,#2a1a0a); border-bottom: 2px solid var(--accent); padding: 0 2rem; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: .8rem; font-size: 1rem; font-weight: 700; }
+    .logo-badge { background: var(--accent); color: #000; font-size: .72rem; font-weight: 800; padding: .15rem .55rem; border-radius: 20px; }
+    .unit-badge { background: rgba(232,160,32,.15); border: 1px solid var(--accent); color: var(--accent); font-size: .78rem; font-weight: 600; padding: .2rem .7rem; border-radius: 20px; }
+    .teacher-toggle { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--muted); cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: .35rem .9rem; transition: all .2s; }
+    .teacher-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .teacher-toggle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); transition: background .2s; }
+    .teacher-toggle.active .dot { background: var(--green); }
+    .teacher-toggle.active { border-color: var(--green); color: var(--green); }
+    .unit-strip { background: #12100a; border-bottom: 1px solid var(--border); padding: .45rem 2rem; display: flex; align-items: center; gap: 1rem; font-size: .8rem; color: var(--muted); direction: rtl; }
+    .unit-lessons { display: flex; gap: .4rem; margin-right: auto; }
+    .unit-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; border: 2px solid var(--border); color: var(--muted); }
+    .unit-dot.current { border-color: var(--accent); color: var(--accent); background: rgba(232,160,32,.1); }
+    .unit-dot.done { border-color: var(--green); color: var(--green); background: rgba(67,217,140,.1); }
+    .progress-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: .5rem 2rem; display: flex; align-items: center; gap: 1rem; }
+    .progress-bar-outer { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .progress-bar-inner { height: 100%; background: linear-gradient(90deg,var(--accent),var(--accent2)); border-radius: 3px; transition: width .5s ease; width: 0%; }
+    .progress-label { font-size: .8rem; color: var(--muted); white-space: nowrap; direction: rtl; }
+    .tabs { display: flex; gap: .3rem; padding: 1rem 2rem 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .tab-btn { background: none; border: none; color: var(--muted); padding: .55rem 1.1rem; border-radius: var(--radius) var(--radius) 0 0; cursor: pointer; font-size: .9rem; font-weight: 600; border: 1px solid transparent; border-bottom: none; transition: all .2s; white-space: nowrap; }
+    .tab-btn:hover { color: var(--text); background: var(--card); }
+    .tab-btn.active { color: var(--accent); background: var(--card); border-color: var(--border); border-bottom-color: var(--card); margin-bottom: -1px; }
+    .tab-btn .num { display: inline-block; background: var(--border); border-radius: 20px; padding: 0 .45rem; font-size: .72rem; margin-left: .4rem; }
+    .tab-btn.done .num { background: var(--green); color: #000; }
+    main { max-width: 860px; margin: 0 auto; padding: 2rem; }
+    .section { display: none; } .section.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.4rem; box-shadow: var(--shadow); }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .instr-he { font-size: .85rem; color: var(--muted); direction: rtl; text-align: right; margin-bottom: .4rem; background: rgba(232,160,32,.06); border-right: 3px solid var(--accent); padding: .5rem .8rem; border-radius: 0 8px 8px 0; }
+    .instr-tip { font-size: .8rem; color: var(--muted); direction: rtl; text-align: right; margin-bottom: 1.2rem; }
+    .passage { font-size: .97rem; line-height: 1.9; color: #cdd0e0; }
+    .passage p { margin-bottom: 1rem; }
+    .highlight { background: rgba(232,160,32,.18); border-radius: 4px; padding: 0 3px; cursor: help; border-bottom: 1px dashed var(--accent); transition: background .2s; }
+    .highlight:hover { background: rgba(232,160,32,.35); }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 1rem; }
+    .vocab-card { perspective: 800px; height: 140px; cursor: pointer; }
+    .vocab-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+    .vocab-card.flipped .vocab-inner { transform: rotateY(180deg); }
+    .vocab-front, .vocab-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; }
+    .vocab-front { background: linear-gradient(135deg,#2a1f10,#1e1a10); border: 1px solid var(--border); }
+    .vocab-back { background: linear-gradient(135deg,#1e2a10,#1a2010); border: 1px solid var(--accent); transform: rotateY(180deg); }
+    .vocab-word { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+    .vocab-pos { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+    .vocab-hint { font-size: .78rem; color: var(--muted); margin-top: .5rem; }
+    .vocab-def { font-size: .85rem; color: var(--text); line-height: 1.5; }
+    .vocab-example { font-size: .78rem; color: var(--muted); margin-top: .5rem; font-style: italic; }
+    .flip-hint { font-size: .72rem; color: var(--muted); text-align: right; margin-top: .4rem; }
+    .question-block { margin-bottom: 1.6rem; }
+    .question-text { font-size: .97rem; font-weight: 600; margin-bottom: .8rem; color: var(--text); }
+    .question-num { display: inline-block; background: var(--accent); color: #000; border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 24px; font-size: .8rem; margin-right: .5rem; }
+    .options { display: flex; flex-direction: column; gap: .5rem; }
+    .option-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1rem; text-align: left; cursor: pointer; color: var(--text); font-size: .92rem; transition: all .2s; display: flex; align-items: center; gap: .7rem; }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(232,160,32,.08); }
+    .option-btn.correct { border-color: var(--green); background: rgba(67,217,140,.12); color: var(--green); }
+    .option-btn.wrong { border-color: var(--red); background: rgba(255,92,92,.12); color: var(--red); }
+    .option-btn:disabled { cursor: default; }
+    .option-letter { width: 26px; height: 26px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+    .feedback-msg { margin-top: .6rem; padding: .6rem .9rem; border-radius: 8px; font-size: .88rem; display: none; }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.correct { background: rgba(67,217,140,.1); color: var(--green); border: 1px solid rgba(67,217,140,.3); }
+    .feedback-msg.wrong { background: rgba(255,92,92,.1); color: var(--red); border: 1px solid rgba(255,92,92,.3); }
+    .fitb-sentence { font-size: .97rem; line-height: 2.4; color: #cdd0e0; margin-bottom: .8rem; }
+    .blank-input { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: .25rem .6rem; color: var(--text); font-size: .95rem; width: 160px; text-align: center; transition: border-color .2s; outline: none; }
+    .blank-input:focus { border-color: var(--accent); }
+    .blank-input.correct { border-color: var(--green); background: rgba(67,217,140,.1); }
+    .blank-input.wrong { border-color: var(--red); background: rgba(255,92,92,.1); }
+    .score-box { background: linear-gradient(135deg,#1e2238,#252a45); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1.4rem; text-align: center; margin-top: 1.2rem; display: none; }
+    .score-box.show { display: block; }
+    .score-big { font-size: 3rem; font-weight: 800; color: var(--accent); }
+    .score-label { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+    .teacher-panel { background: rgba(67,217,140,.05); border: 1px solid rgba(67,217,140,.25); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin-bottom: 1.4rem; display: none; }
+    .teacher-panel.show { display: block; }
+    .teacher-panel h4 { color: var(--green); margin-bottom: .8rem; font-size: .95rem; }
+    .answer-key { font-size: .88rem; color: #b0e0c8; line-height: 1.8; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.4rem; border-radius: 10px; font-size: .9rem; font-weight: 600; cursor: pointer; border: none; transition: all .2s; }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: #f0b030; transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-group { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .discussion-q { background: var(--surface); border-left: 3px solid var(--accent2); border-radius: 0 10px 10px 0; padding: 1rem 1.2rem; margin-bottom: .9rem; font-size: .95rem; }
+    .level-badge { display: inline-block; font-size: .7rem; font-weight: 700; padding: .15rem .55rem; border-radius: 20px; margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .5px; }
+    .recall { background: rgba(108,99,255,.2); color: #a09fff; }
+    .analysis { background: rgba(232,160,32,.2); color: var(--accent); }
+    .evaluate { background: rgba(192,57,43,.2); color: #e07060; }
+    .create { background: rgba(67,217,140,.2); color: var(--green); }
+    .writing-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1.2rem; }
+    .writing-prompt { font-size: .95rem; color: var(--text); margin-bottom: 1rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+    .writing-tips { font-size: .82rem; color: var(--muted); margin-bottom: 1rem; direction: rtl; text-align: right; }
+    .word-count-bar { font-size: .78rem; color: var(--muted); margin-top: .5rem; text-align: right; }
+    textarea.writing-area { width: 100%; min-height: 140px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .9rem; color: var(--text); font-size: .93rem; font-family: inherit; line-height: 1.7; resize: vertical; outline: none; transition: border-color .2s; }
+    textarea.writing-area:focus { border-color: var(--accent); }
+    /* Plague ordering activity */
+    .plague-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+    .plague-item { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: .65rem 1rem; cursor: grab; font-size: .92rem; display: flex; align-items: center; gap: .8rem; transition: all .2s; user-select: none; }
+    .plague-item:hover { border-color: var(--accent); }
+    .plague-item.correct-pos { border-color: var(--green); background: rgba(67,217,140,.1); }
+    .plague-item.wrong-pos { border-color: var(--red); background: rgba(255,92,92,.1); }
+    .plague-num { width: 28px; height: 28px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+    .plague-icon { font-size: 1.2rem; }
+    .completion-banner { background: linear-gradient(135deg,#1a2a10,#1e3010); border: 2px solid var(--green); border-radius: var(--radius); padding: 2rem; text-align: center; margin-bottom: 1.4rem; display: none; }
+    .completion-banner.show { display: block; }
+    .completion-banner h2 { color: var(--green); font-size: 1.5rem; margin-bottom: .5rem; }
+    .next-lesson-box { background: rgba(232,160,32,.1); border: 1px solid var(--accent); border-radius: 12px; padding: 1rem 1.4rem; margin-top: 1.2rem; text-align: right; direction: rtl; }
+    .tooltip-box { position: fixed; background: #1e2238; border: 1px solid var(--accent); border-radius: 10px; padding: .6rem .9rem; max-width: 260px; font-size: .85rem; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 9999; box-shadow: var(--shadow); }
+    .tooltip-box.visible { opacity: 1; }
+    .tooltip-word { font-weight: 700; color: var(--accent); margin-bottom: .25rem; }
+    @media (max-width:600px) { main { padding: 1rem; } header { padding: 0 1rem; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span style="color:var(--text)">שיעור אנגלית</span>
+    <span style="color:var(--muted)">·</span>
+    <span style="color:var(--accent)">Passover Unit</span>
+    <span class="logo-badge">שיעור 2 / 5</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <span class="unit-badge">B2 / C1</span>
+    <div class="teacher-toggle" id="teacherToggle" onclick="toggleTeacher()">
+      <div class="dot"></div><span id="teacherLabel">מצב מורה</span>
+    </div>
+  </div>
+</header>
+<div class="unit-strip">
+  <span>יחידת הוראה: <strong style="color:var(--accent)">Passover — Freedom, Values & Tradition</strong></span>
+  <div class="unit-lessons">
+    <div class="unit-dot done">1</div>
+    <div class="unit-dot current">2</div>
+    <div class="unit-dot">3</div>
+    <div class="unit-dot">4</div>
+    <div class="unit-dot">5</div>
+  </div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 6 חלקים הושלמו</div>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showSection(0,this)" id="tab0">📖 קריאה <span class="num" id="n0">1</span></button>
+  <button class="tab-btn" onclick="showSection(1,this)" id="tab1">🃏 אוצר מילים <span class="num" id="n1">2</span></button>
+  <button class="tab-btn" onclick="showSection(2,this)" id="tab2">✅ הבנת הנקרא <span class="num" id="n2">3</span></button>
+  <button class="tab-btn" onclick="showSection(3,this)" id="tab3">🔢 סדר המכות <span class="num" id="n3">4</span></button>
+  <button class="tab-btn" onclick="showSection(4,this)" id="tab4">✏️ השלמת מילים <span class="num" id="n4">5</span></button>
+  <button class="tab-btn" onclick="showSection(5,this)" id="tab5">💬 דיון וכתיבה <span class="num" id="n5">6</span></button>
+</div>
+<main>
+
+<!-- SECTION 0: READING -->
+<div class="section active" id="sec0">
+  <div class="card">
+    <div class="card-title"><span>📖</span> קטע קריאה — Lesson 2: The Ten Plagues</div>
+    <div class="instr-he">נושא השיעור: <strong style="color:var(--text)">עשר המכות — כוח, סבל וצדק</strong> | ניתוח הנרטיב ושאלות אתיות</div>
+    <div class="instr-tip">💡 העבר את העכבר מעל <span style="border-bottom:1px dashed var(--accent);color:var(--accent)">מילים מסומנות</span> לקבלת הגדרה מיידית באנגלית</div>
+    <div class="passage">
+      <p>The Ten Plagues of Egypt are among the most dramatic and <span class="highlight" data-word="compelling" data-def="evoking interest, attention, or admiration in a powerfully irresistible way">compelling</span> narratives in religious history. According to the Book of Exodus, God sent ten <span class="highlight" data-word="afflictions" data-def="causes of pain or suffering inflicted as punishment">afflictions</span> upon Egypt after Pharaoh repeatedly refused to release the Israelite slaves. Each plague was designed to demonstrate divine power and to challenge the gods of Egypt, many of whom were associated with the natural forces being <span class="highlight" data-word="disrupted" data-def="interrupted or prevented from continuing in the normal way">disrupted</span>.</p>
+      <p>The plagues progressed in intensity. The first three — water turning to blood, an <span class="highlight" data-word="infestation" data-def="the presence of an unusually large number of insects or animals causing damage or disease">infestation</span> of frogs, and swarms of lice — were <span class="highlight" data-word="nuisances" data-def="things that are annoying or cause inconvenience">nuisances</span> that affected daily life. The middle plagues — wild animals, disease killing livestock, painful boils, and devastating hail — caused serious economic and physical harm. The final three — locusts that destroyed crops, three days of total darkness, and the death of every Egyptian <span class="highlight" data-word="firstborn" data-def="the first child born to a parent; the eldest child">firstborn</span> — were catastrophic. It was only after this last, most terrible plague that Pharaoh finally <span class="highlight" data-word="relented" data-def="became less severe or strict; gave in after resisting">relented</span> and allowed the Israelites to leave.</p>
+      <p>A key element of the story is the concept of Pharaoh's "hardened heart." The text states repeatedly that God <span class="highlight" data-word="hardened" data-def="made less sympathetic or compassionate; made more stubborn or resistant">hardened</span> Pharaoh's heart, preventing him from agreeing to free the slaves even when he wanted to. This raises a profound ethical question: if Pharaoh had no free choice, can he be held <span class="highlight" data-word="accountable" data-def="required or expected to justify actions or decisions; responsible">accountable</span> for his actions? Scholars and theologians have debated this for centuries.</p>
+      <p>Perhaps the most troubling aspect of the plagues is the suffering of ordinary Egyptians. The <span class="highlight" data-word="collective punishment" data-def="punishment of a group for the actions of one or a few of its members">collective punishment</span> of an entire people — including children and animals — for the decisions of their ruler raises questions about justice, <span class="highlight" data-word="culpability" data-def="responsibility for a fault or wrong; blameworthiness">culpability</span>, and the nature of divine justice. These questions remain relevant today in discussions of war, sanctions, and political responsibility. The Passover Haggadah itself acknowledges this tension: when reciting the plagues, Jews remove drops of wine from their cups — one for each plague — to symbolise that their joy cannot be complete while others suffered.</p>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp0">
+    <h4>🎓 הערות מורה — קריאה</h4>
+    <div class="answer-key">
+      <strong>רמה:</strong> B2–C1 | <strong>מילים:</strong> ~330 | <strong>נושא:</strong> The Ten Plagues — narrative, ethics, collective punishment<br><br>
+      <strong>פעילות חימום:</strong> "Can you name any of the Ten Plagues in English? What do you already know?"<br><br>
+      <strong>נקודה פדגוגית מרכזית:</strong> הטקסט מציג שתי שאלות אתיות — חופש הבחירה של פרעה, וענישה קולקטיבית. אלו נושאים מצוינים לדיון ברמה גבוהה.<br><br>
+      <strong>קישור לתרבות:</strong> מנהג הוצאת טיפות יין מהכוס — מוסיף ממד אנושי לסיפור. שאל: "Why is this custom significant?"
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="window.location.href='passover_lesson1.html'">→ חזרה לשיעור 1</button>
+    <button class="btn btn-primary" onclick="markDone(0); showSection(1, document.getElementById('tab1'))">הבא: אוצר מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 1: VOCABULARY -->
+<div class="section" id="sec1">
+  <div class="card">
+    <div class="card-title"><span>🃏</span> אוצר מילים — 10 מילות מפתח</div>
+    <div class="instr-he">10 מילים מרכזיות מהטקסט ברמה B2–C1</div>
+    <div class="instr-tip">💡 לחץ על כל כרטיסייה לגילוי ההגדרה ומשפט לדוגמה</div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+  <div class="teacher-panel" id="tp1">
+    <h4>🎓 הערות מורה — אוצר מילים</h4>
+    <div class="answer-key">
+      <strong>הגייה:</strong> affliction /əˈflɪk.ʃən/ | culpability /ˌkʌl.pəˈbɪl.ɪ.ti/ | accountable /əˈkaʊn.tə.bəl/ | relented /rɪˈlen.tɪd/<br><br>
+      <strong>פעילות מומלצת:</strong> בקש מהתלמידים לבחור 2 מילים ולהסביר כיצד הן קשורות לנושא הצדק (justice).<br><br>
+      <strong>מילים שיחזרו:</strong> collective punishment, accountable, culpability — מרכזיות לדיון בשיעורים 3 ו-4.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(0, document.getElementById('tab0'))">→ חזרה לקריאה</button>
+    <button class="btn btn-primary" onclick="markDone(1); showSection(2, document.getElementById('tab2'))">הבא: הבנת הנקרא ←</button>
+  </div>
+</div>
+
+<!-- SECTION 2: COMPREHENSION -->
+<div class="section" id="sec2">
+  <div class="card">
+    <div class="card-title"><span>✅</span> שאלות הבנת הנקרא</div>
+    <div class="instr-he">6 שאלות בחירה מרובה על הטקסט</div>
+    <div class="instr-tip">💡 בחר תשובה — תקבל פידבק מיידי עם ציטוט מהטקסט</div>
+    <div id="quizContainer"></div>
+    <div class="score-box" id="scoreBox">
+      <div class="score-big" id="scoreBig"></div>
+      <div class="score-label" id="scoreLabel"></div>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp2">
+    <h4>🎓 הערות מורה — הבנת הנקרא</h4>
+    <div class="answer-key" id="answerKey2"></div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(1, document.getElementById('tab1'))">→ חזרה לאוצר מילים</button>
+    <button class="btn btn-primary" onclick="markDone(2); showSection(3, document.getElementById('tab3'))">הבא: סדר המכות ←</button>
+  </div>
+</div>
+
+<!-- SECTION 3: ORDER THE PLAGUES -->
+<div class="section" id="sec3">
+  <div class="card">
+    <div class="card-title"><span>🔢</span> סדר המכות — Order the Ten Plagues</div>
+    <div class="instr-he">סדר את עשר המכות לפי הסדר הנכון שלהן בסיפור</div>
+    <div class="instr-tip">💡 לחץ על חץ ↑ ↓ להזזת כל מכה למעלה או למטה, ואז לחץ "בדוק סדר"</div>
+    <div class="plague-list" id="plagueList"></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkPlagues()">בדוק סדר</button>
+      <button class="btn btn-secondary" onclick="resetPlagues()">ערבב מחדש</button>
+    </div>
+    <div class="score-box" id="plagueScoreBox">
+      <div class="score-big" id="plagueScoreBig"></div>
+      <div class="score-label" id="plagueScoreLabel"></div>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp3">
+    <h4>🎓 הערות מורה — סדר המכות</h4>
+    <div class="answer-key">
+      <strong>הסדר הנכון:</strong><br>
+      1. 🩸 Blood (דם) | 2. 🐸 Frogs (צפרדע) | 3. 🦟 Lice (כינים) | 4. 🦁 Wild Animals (ערוב) | 5. 🐄 Livestock Disease (דבר) | 6. 🔴 Boils (שחין) | 7. 🌨️ Hail (ברד) | 8. 🦗 Locusts (ארבה) | 9. 🌑 Darkness (חושך) | 10. 💀 Death of Firstborn (מכת בכורות)<br><br>
+      <strong>מנמוניק מסורתי:</strong> דצ"ך עד"ש באח"ב — ראשי תיבות של עשר המכות בעברית.<br><br>
+      <strong>הרחבה:</strong> בקש מהתלמידים לבחור מכה אחת ולכתוב פסקה על השפעתה על החברה המצרית.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(2, document.getElementById('tab2'))">→ חזרה להבנת הנקרא</button>
+    <button class="btn btn-primary" onclick="markDone(3); showSection(4, document.getElementById('tab4'))">הבא: השלמת מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 4: FILL IN THE BLANK -->
+<div class="section" id="sec4">
+  <div class="card">
+    <div class="card-title"><span>✏️</span> השלמת מילים</div>
+    <div class="instr-he">השלם כל משפט עם המילה המתאימה מבנק המילים</div>
+    <div class="instr-tip">💡 כתוב את המילה בדיוק כפי שהיא מופיעה בבנק (אותיות קטנות)</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.2rem;margin-bottom:1.4rem;font-size:.9rem;color:var(--muted);">
+      <strong style="color:var(--text);">בנק מילים:</strong>&nbsp;
+      <span style="color:var(--accent)">afflictions &nbsp;·&nbsp; relented &nbsp;·&nbsp; hardened &nbsp;·&nbsp; accountable &nbsp;·&nbsp; culpability &nbsp;·&nbsp; firstborn &nbsp;·&nbsp; collective &nbsp;·&nbsp; disrupted</span>
+    </div>
+    <div id="fitbContainer"></div>
+    <div class="score-box" id="fitbScoreBox">
+      <div class="score-big" id="fitbScoreBig"></div>
+      <div class="score-label" id="fitbScoreLabel"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkFitb()">בדוק תשובות</button>
+      <button class="btn btn-secondary" onclick="resetFitb()">אפס</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp4">
+    <h4>🎓 הערות מורה — השלמת מילים</h4>
+    <div class="answer-key">
+      <strong>תשובות:</strong> 1. afflictions &nbsp;2. hardened &nbsp;3. relented &nbsp;4. firstborn &nbsp;5. accountable &nbsp;6. culpability &nbsp;7. collective &nbsp;8. disrupted
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(3, document.getElementById('tab3'))">→ חזרה לסדר המכות</button>
+    <button class="btn btn-primary" onclick="markDone(4); showSection(5, document.getElementById('tab5'))">הבא: דיון וכתיבה ←</button>
+  </div>
+</div>
+
+<!-- SECTION 5: DISCUSSION + WRITING -->
+<div class="section" id="sec5">
+  <div class="card">
+    <div class="card-title"><span>💬</span> שאלות לדיון — Bloom's Taxonomy</div>
+    <div class="instr-he">8 שאלות דיון — מסודרות מרמת זיכרון עד יצירה</div>
+    <div class="instr-tip">💡 דונו בזוגות או בקבוצות קטנות. הצבעים מסמנים את רמת החשיבה הנדרשת</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>According to the text, why did God send the Ten Plagues? What was their purpose beyond punishing Pharaoh?</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>What does the text say about the custom of removing drops of wine during the Seder? What does this symbolise?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>The text says God "hardened Pharaoh's heart." If Pharaoh had no free will, what does this suggest about the purpose of the plagues? Were they really meant to change Pharaoh's mind?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>The plagues are described as progressing "in intensity." Why do you think the story is structured this way? What effect does this escalation have on the reader or listener?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>Is it ever justified to punish an entire population for the actions of their leader? Think of a modern example (e.g. economic sanctions, wartime). What are the arguments for and against?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>The text raises the question of "culpability." Were ordinary Egyptians responsible for Pharaoh's decisions? How does this compare to citizens in modern authoritarian states?</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Imagine you are a journalist in ancient Egypt. Write the opening paragraph of a news report about the seventh plague (hail). Include: what happened, who was affected, and a quote from a witness.</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Design a "modern plague" — not a disease, but a social or environmental problem that affects society today. Give it a name, describe its effects, and explain what it would take to end it.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>✍️</span> תרגיל כתיבה — תוצר ביניים</div>
+    <div class="writing-box">
+      <div class="writing-prompt">
+        <strong>Writing Task (80–100 words):</strong><br><br>
+        "The suffering of innocent Egyptians during the Ten Plagues raises serious questions about justice."<br>
+        Do you agree? Use at least <strong>three vocabulary words</strong> from today's lesson and refer to <strong>one specific plague</strong> to support your argument.
+      </div>
+      <div class="writing-tips">
+        <strong style="color:var(--accent)">💡 טיפים לכתיבה:</strong>
+        <ul style="padding-right:1.2rem;margin-top:.4rem">
+          <li>הצג את עמדתך בבירור במשפט הראשון</li>
+          <li>השתמש ב-3 מילים לפחות מאוצר המילים של השיעור</li>
+          <li>התייחס למכה ספציפית כדוגמה</li>
+          <li>שקול גם את הצד השני לפני שאתה מסכם</li>
+        </ul>
+      </div>
+      <textarea class="writing-area" id="writingArea" placeholder="Write your response here (80–100 words)..." oninput="updateWordCount()"></textarea>
+      <div class="word-count-bar" id="wordCount">מילים: 0 / 80–100</div>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp5">
+    <h4>🎓 הערות מורה — דיון וכתיבה</h4>
+    <div class="answer-key">
+      <strong>Bloom's Taxonomy:</strong> Recall (1–2) → Analysis (3–4) → Evaluate (5–6) → Create (7–8)<br><br>
+      <strong>זמן מומלץ:</strong> זוגות 5 דק' → קבוצה 10 דק' → שיתוף כיתתי 5 דק'<br><br>
+      <strong>שפת גישור:</strong> <em>It could be argued… / While it is true that… / This raises the question of… / On the other hand…</em><br><br>
+      <strong>קישור לשיעור הבא:</strong> שיעור 3 יעסוק במשה — מנהיגות, זהות, ואומץ.
+    </div>
+  </div>
+  <div class="completion-banner" id="completionBanner">
+    <h2>🎉 סיימת את שיעור 2!</h2>
+    <p style="direction:rtl">כל הכבוד — ניתחת את עשר המכות לעומק.</p>
+    <div class="next-lesson-box">
+      <strong>שיעור 3 — Moses: Leadership, Identity & Courage</strong><br>
+      <span style="font-size:.85rem;color:var(--muted)">ממנסיך לנביא — משה כמנהיג מהסס, זהות, ואומץ</span>
+      <div style="margin-top:1rem;text-align:center">
+        <a href="passover_lesson3.html" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#000;font-weight:700;font-size:.95rem;padding:.7rem 1.6rem;border-radius:10px;text-decoration:none" onmouseover="this.style.background='#f0b030'" onmouseout="this.style.background='var(--accent)'">עבור לשיעור 3 ←</a>
+      </div>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(4, document.getElementById('tab4'))">→ חזרה להשלמת מילים</button>
+    <button class="btn btn-primary" onclick="markDone(5); document.getElementById('completionBanner').classList.add('show')">✓ סמן כהושלם</button>
+  </div>
+</div>
+</main>
+<div class="tooltip-box" id="tooltip"><div class="tooltip-word" id="ttWord"></div><div class="tooltip-def" id="ttDef"></div></div>
+<script>
+let teacherMode = false;
+const done = [false,false,false,false,false,false];
+function toggleTeacher() {
+  teacherMode = !teacherMode;
+  document.getElementById('teacherToggle').classList.toggle('active', teacherMode);
+  document.getElementById('teacherLabel').textContent = teacherMode ? 'מצב מורה פעיל ✓' : 'מצב מורה';
+  document.querySelectorAll('.teacher-panel').forEach(p => p.classList.toggle('show', teacherMode));
+}
+function showSection(idx, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec' + idx).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function markDone(idx) {
+  done[idx] = true;
+  const count = done.filter(Boolean).length;
+  document.getElementById('progressBar').style.width = (count/done.length*100)+'%';
+  document.getElementById('progressLabel').textContent = count+' / '+done.length+' חלקים הושלמו';
+  document.getElementById('n'+idx).textContent = '✓';
+  document.getElementById('tab'+idx).classList.add('done');
+}
+const tooltip = document.getElementById('tooltip');
+document.querySelectorAll('.highlight').forEach(el => {
+  el.addEventListener('mouseenter', () => { document.getElementById('ttWord').textContent = el.dataset.word; document.getElementById('ttDef').textContent = el.dataset.def; tooltip.classList.add('visible'); });
+  el.addEventListener('mousemove', e => { tooltip.style.left=(e.clientX+14)+'px'; tooltip.style.top=(e.clientY-10)+'px'; });
+  el.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+});
+const vocab = [
+  {word:'affliction',pos:'noun',hint:'cause of suffering',def:'A cause of pain, suffering, or distress.',ex:'"The ten afflictions sent upon Egypt grew increasingly severe."'},
+  {word:'compelling',pos:'adjective',hint:'powerfully interesting',def:'Evoking strong interest or attention; impossible to ignore.',ex:'"The story of the plagues is one of the most compelling narratives in religious history."'},
+  {word:'infestation',pos:'noun',hint:'invasion of pests',def:'The presence of large numbers of harmful insects or animals.',ex:'"The infestation of frogs spread from the Nile into every Egyptian home."'},
+  {word:'firstborn',pos:'noun/adjective',hint:'eldest child',def:'The first child born to a parent; the eldest.',ex:'"The death of the firstborn was the final and most devastating plague."'},
+  {word:'relented',pos:'verb (past)',hint:'gave in finally',def:'Became less severe or strict; gave in after resisting.',ex:'"Only after the tenth plague did Pharaoh finally relented and freed the slaves."'},
+  {word:'hardened',pos:'verb (past)',hint:'made more stubborn',def:'Made less sympathetic or compassionate; made more resistant.',ex:'"The text says God hardened Pharaoh\'s heart, preventing him from agreeing."'},
+  {word:'accountable',pos:'adjective',hint:'responsible for actions',def:'Required to justify one\'s actions; responsible for consequences.',ex:'"Can a leader be held accountable for suffering caused by their stubbornness?"'},
+  {word:'culpability',pos:'noun',hint:'degree of blame',def:'Responsibility for a fault or wrong; blameworthiness.',ex:'"The culpability of ordinary Egyptians is a central ethical question in the story."'},
+  {word:'collective punishment',pos:'noun phrase',hint:'punishing a whole group',def:'Punishment of a group for the actions of one or a few of its members.',ex:'"Collective punishment of civilians raises serious questions about justice and fairness."'},
+  {word:'disrupted',pos:'verb (past)',hint:'interrupted, disturbed',def:'Interrupted or prevented from continuing in the normal way.',ex:'"The plagues disrupted every aspect of Egyptian society, from farming to religion."'},
+];
+const grid = document.getElementById('vocabGrid');
+vocab.forEach(v => {
+  const card = document.createElement('div'); card.className = 'vocab-card';
+  card.innerHTML = `<div class="vocab-inner"><div class="vocab-front"><div class="vocab-word">${v.word}</div><div class="vocab-pos">${v.pos}</div><div class="vocab-hint">${v.hint}</div><div class="flip-hint">לחץ להפיכה ↻</div></div><div class="vocab-back"><div class="vocab-def">${v.def}</div><div class="vocab-example">${v.ex}</div></div></div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+const questions = [
+  {q:'According to the text, what was the purpose of the plagues beyond punishing Pharaoh?',opts:['To destroy the Egyptian economy','To demonstrate divine power and challenge Egypt\'s gods','To frighten the Israelite slaves into obedience','To test Moses\'s leadership abilities'],correct:1,explanation:'The text states: "Each plague was designed to demonstrate divine power and to challenge the gods of Egypt, many of whom were associated with the natural forces being disrupted."'},
+  {q:'What does the wine-drop custom during the Seder symbolise?',opts:['Gratitude for the plagues','Joy at the defeat of Pharaoh','That Jewish joy cannot be complete while others suffered','The number of years in slavery'],correct:2,explanation:'The text states: "Jews remove drops of wine from their cups — one for each plague — to symbolise that their joy cannot be complete while others suffered."'},
+  {q:'What ethical problem does the "hardened heart" raise?',opts:['Whether God was too cruel','Whether Moses was a reliable narrator','Whether Pharaoh can be held accountable if he had no free choice','Whether the plagues were historically accurate'],correct:2,explanation:'The text asks: "if Pharaoh had no free choice, can he be held accountable for his actions?"'},
+  {q:'Which group of plagues caused the most serious harm according to the text?',opts:['The first three (nuisances)','The middle plagues (economic and physical harm)','The final three (catastrophic)','All plagues were equally severe'],correct:2,explanation:'The text describes the final three as "catastrophic" — the most severe, culminating in the death of the firstborn.'},
+  {q:'What does the text suggest about the relevance of the plagues today?',opts:['They are purely historical and have no modern relevance','They raise questions relevant to war, sanctions, and political responsibility','They prove that divine punishment is still active','They show that Egypt was uniquely cruel'],correct:1,explanation:'The text states: "These questions remain relevant today in discussions of war, sanctions, and political responsibility."'},
+  {q:'The word "relented" (paragraph 2) means:',opts:['Became more angry','Gave in after resisting','Refused to negotiate','Escaped from danger'],correct:1,explanation:'"Relented" means to become less strict or severe after resisting. Pharaoh relented only after the final plague.'},
+];
+let quizScore=0, quizAnswered=0;
+const container=document.getElementById('quizContainer'), answerKey=document.getElementById('answerKey2');
+let ansKeyHTML='<strong>מפתח תשובות:</strong><br>';
+const letters=['A','B','C','D'];
+questions.forEach((q,qi)=>{
+  ansKeyHTML+=`שאלה ${qi+1}: <strong>${letters[q.correct]}</strong> — ${q.explanation}<br><br>`;
+  const block=document.createElement('div'); block.className='question-block';
+  block.innerHTML=`<div class="question-text"><span class="question-num">${qi+1}</span>${q.q}</div><div class="options" id="opts${qi}"></div><div class="feedback-msg" id="fb${qi}"></div>`;
+  container.appendChild(block);
+  const optsDiv=block.querySelector(`#opts${qi}`);
+  q.opts.forEach((opt,oi)=>{
+    const btn=document.createElement('button'); btn.className='option-btn';
+    btn.innerHTML=`<span class="option-letter">${letters[oi]}</span>${opt}`;
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      optsDiv.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+      const fb=document.getElementById('fb'+qi);
+      if(oi===q.correct){btn.classList.add('correct');fb.textContent='✓ נכון! '+q.explanation;fb.className='feedback-msg show correct';quizScore++;}
+      else{btn.classList.add('wrong');optsDiv.querySelectorAll('.option-btn')[q.correct].classList.add('correct');fb.textContent='✗ לא מדויק. '+q.explanation;fb.className='feedback-msg show wrong';}
+      quizAnswered++;
+      if(quizAnswered===questions.length){
+        const pct=Math.round(quizScore/questions.length*100);
+        document.getElementById('scoreBig').textContent=quizScore+' / '+questions.length;
+        document.getElementById('scoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 כדאי לחזור על הטקסט! ('+pct+'%)';
+        document.getElementById('scoreBox').classList.add('show');
+      }
+    });
+    optsDiv.appendChild(btn);
+  });
+});
+answerKey.innerHTML=ansKeyHTML;
+
+// Plague ordering
+const plagues = [
+  {name:'Blood — water turns to blood',icon:'🩸',order:1},
+  {name:'Frogs — infestation of frogs',icon:'🐸',order:2},
+  {name:'Lice — swarms of lice',icon:'🦟',order:3},
+  {name:'Wild Animals — beasts invade Egypt',icon:'🦁',order:4},
+  {name:'Livestock Disease — animals die',icon:'🐄',order:5},
+  {name:'Boils — painful skin sores',icon:'🔴',order:6},
+  {name:'Hail — devastating storms',icon:'🌨️',order:7},
+  {name:'Locusts — crops destroyed',icon:'🦗',order:8},
+  {name:'Darkness — three days of blackness',icon:'🌑',order:9},
+  {name:'Death of Firstborn — final plague',icon:'💀',order:10},
+];
+let currentOrder = [];
+function shuffleArray(arr) { return [...arr].sort(()=>Math.random()-.5); }
+function renderPlagues(list) {
+  const container = document.getElementById('plagueList');
+  container.innerHTML = '';
+  list.forEach((p,i) => {
+    const item = document.createElement('div'); item.className='plague-item'; item.dataset.order=p.order;
+    item.innerHTML=`<span class="plague-num">${i+1}</span><span class="plague-icon">${p.icon}</span><span>${p.name}</span><span style="margin-left:auto;display:flex;gap:.3rem"><button onclick="movePlague(${i},-1)" style="background:var(--border);border:none;color:var(--text);border-radius:6px;padding:.2rem .5rem;cursor:pointer;font-size:.9rem">↑</button><button onclick="movePlague(${i},1)" style="background:var(--border);border:none;color:var(--text);border-radius:6px;padding:.2rem .5rem;cursor:pointer;font-size:.9rem">↓</button></span>`;
+    container.appendChild(item);
+  });
+}
+function movePlague(idx, dir) {
+  const newIdx = idx + dir;
+  if(newIdx<0||newIdx>=currentOrder.length)return;
+  [currentOrder[idx],currentOrder[newIdx]]=[currentOrder[newIdx],currentOrder[idx]];
+  renderPlagues(currentOrder);
+}
+function checkPlagues() {
+  let correct=0;
+  const items=document.querySelectorAll('.plague-item');
+  items.forEach((item,i)=>{
+    item.classList.remove('correct-pos','wrong-pos');
+    if(parseInt(item.dataset.order)===i+1){item.classList.add('correct-pos');correct++;}
+    else item.classList.add('wrong-pos');
+  });
+  const pct=Math.round(correct/10*100);
+  document.getElementById('plagueScoreBig').textContent=correct+' / 10';
+  document.getElementById('plagueScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כמעט! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';
+  document.getElementById('plagueScoreBox').classList.add('show');
+}
+function resetPlagues() {
+  currentOrder=shuffleArray(plagues);
+  renderPlagues(currentOrder);
+  document.getElementById('plagueScoreBox').classList.remove('show');
+  document.querySelectorAll('.plague-item').forEach(i=>i.classList.remove('correct-pos','wrong-pos'));
+}
+currentOrder=shuffleArray(plagues);
+renderPlagues(currentOrder);
+
+// FITB
+const fitbData=[
+  {before:'The ten',blank:'afflictions',after:'sent upon Egypt grew increasingly severe, from frogs to the death of the firstborn.'},
+  {before:'God',blank:'hardened',after:"Pharaoh's heart, preventing him from agreeing to free the slaves."},
+  {before:'Only after the tenth plague did Pharaoh finally',blank:'relented',after:'and allowed the Israelites to leave Egypt.'},
+  {before:'The death of the Egyptian',blank:'firstborn',after:'was the final and most devastating of all the plagues.'},
+  {before:'Can a ruler be held',blank:'accountable',after:'for suffering caused by his own stubbornness and refusal to negotiate?'},
+  {before:'The',blank:'culpability',after:'of ordinary Egyptians — who had no power over Pharaoh — is a difficult ethical question.'},
+  {before:'The practice of',blank:'collective',after:'punishment raises serious questions about justice and individual responsibility.'},
+  {before:'The plagues',blank:'disrupted',after:'every aspect of Egyptian society, from agriculture to religion and daily life.'},
+];
+const fitbCont=document.getElementById('fitbContainer');
+fitbData.forEach((item,i)=>{
+  const p=document.createElement('div'); p.className='fitb-sentence';
+  p.innerHTML=`<strong>${i+1}.</strong> ${item.before} <input class="blank-input" id="fitb${i}" type="text" autocomplete="off" spellcheck="false" placeholder="..."> ${item.after}`;
+  fitbCont.appendChild(p);
+});
+function checkFitb(){
+  let correct=0;
+  fitbData.forEach((item,i)=>{
+    const inp=document.getElementById('fitb'+i); const val=inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if(val===item.blank.toLowerCase()){inp.classList.add('correct');correct++;}else inp.classList.add('wrong');
+  });
+  const pct=Math.round(correct/fitbData.length*100);
+  document.getElementById('fitbScoreBig').textContent=correct+' / '+fitbData.length;
+  document.getElementById('fitbScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';
+  document.getElementById('fitbScoreBox').classList.add('show');
+}
+function resetFitb(){
+  fitbData.forEach((_,i)=>{const inp=document.getElementById('fitb'+i);inp.value='';inp.classList.remove('correct','wrong');});
+  document.getElementById('fitbScoreBox').classList.remove('show');
+}
+function updateWordCount(){
+  const text=document.getElementById('writingArea').value.trim();
+  const count=text?text.split(/\s+/).length:0;
+  const el=document.getElementById('wordCount');
+  el.textContent='מילים: '+count+' / 80–100';
+  el.style.color=(count>=80&&count<=110)?'var(--green)':count>110?'var(--red)':'var(--muted)';
+}
+</script>
+</body>
+</html>

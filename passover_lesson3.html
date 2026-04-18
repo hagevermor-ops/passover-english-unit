@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיעור אנגלית – Passover Unit | Lesson 3 of 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #1a1d27; --card: #21253a;
+      --accent: #e8a020; --accent2: #c0392b;
+      --green: #43d98c; --red: #ff5c5c; --yellow: #ffd166; --blue: #6c63ff;
+      --text: #e8eaf0; --muted: #8b90a7; --border: #2e3350;
+      --radius: 14px; --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.7; }
+    header { background: linear-gradient(135deg,#0f1a17,#0a1a12); border-bottom: 2px solid var(--accent); padding: 0 2rem; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: .8rem; font-size: 1rem; font-weight: 700; }
+    .logo-badge { background: var(--accent); color: #000; font-size: .72rem; font-weight: 800; padding: .15rem .55rem; border-radius: 20px; }
+    .unit-badge { background: rgba(232,160,32,.15); border: 1px solid var(--accent); color: var(--accent); font-size: .78rem; font-weight: 600; padding: .2rem .7rem; border-radius: 20px; }
+    .teacher-toggle { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--muted); cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: .35rem .9rem; transition: all .2s; }
+    .teacher-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .teacher-toggle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); transition: background .2s; }
+    .teacher-toggle.active .dot { background: var(--green); }
+    .teacher-toggle.active { border-color: var(--green); color: var(--green); }
+    .unit-strip { background: #0a120f; border-bottom: 1px solid var(--border); padding: .45rem 2rem; display: flex; align-items: center; gap: 1rem; font-size: .8rem; color: var(--muted); direction: rtl; }
+    .unit-lessons { display: flex; gap: .4rem; margin-right: auto; }
+    .unit-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; border: 2px solid var(--border); color: var(--muted); }
+    .unit-dot.current { border-color: var(--accent); color: var(--accent); background: rgba(232,160,32,.1); }
+    .unit-dot.done { border-color: var(--green); color: var(--green); background: rgba(67,217,140,.1); }
+    .progress-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: .5rem 2rem; display: flex; align-items: center; gap: 1rem; }
+    .progress-bar-outer { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .progress-bar-inner { height: 100%; background: linear-gradient(90deg,var(--accent),var(--accent2)); border-radius: 3px; transition: width .5s ease; width: 0%; }
+    .progress-label { font-size: .8rem; color: var(--muted); white-space: nowrap; direction: rtl; }
+    .tabs { display: flex; gap: .3rem; padding: 1rem 2rem 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .tab-btn { background: none; border: none; color: var(--muted); padding: .55rem 1.1rem; border-radius: var(--radius) var(--radius) 0 0; cursor: pointer; font-size: .9rem; font-weight: 600; border: 1px solid transparent; border-bottom: none; transition: all .2s; white-space: nowrap; }
+    .tab-btn:hover { color: var(--text); background: var(--card); }
+    .tab-btn.active { color: var(--accent); background: var(--card); border-color: var(--border); border-bottom-color: var(--card); margin-bottom: -1px; }
+    .tab-btn .num { display: inline-block; background: var(--border); border-radius: 20px; padding: 0 .45rem; font-size: .72rem; margin-left: .4rem; }
+    .tab-btn.done .num { background: var(--green); color: #000; }
+    main { max-width: 860px; margin: 0 auto; padding: 2rem; }
+    .section { display: none; } .section.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.4rem; box-shadow: var(--shadow); }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .instr-he { font-size: .85rem; color: var(--muted); direction: rtl; text-align: right; margin-bottom: .4rem; background: rgba(232,160,32,.06); border-right: 3px solid var(--accent); padding: .5rem .8rem; border-radius: 0 8px 8px 0; }
+    .instr-tip { font-size: .8rem; color: var(--muted); direction: rtl; text-align: right; margin-bottom: 1.2rem; }
+    .passage { font-size: .97rem; line-height: 1.9; color: #cdd0e0; }
+    .passage p { margin-bottom: 1rem; }
+    .highlight { background: rgba(232,160,32,.18); border-radius: 4px; padding: 0 3px; cursor: help; border-bottom: 1px dashed var(--accent); transition: background .2s; }
+    .highlight:hover { background: rgba(232,160,32,.35); }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 1rem; }
+    .vocab-card { perspective: 800px; height: 140px; cursor: pointer; }
+    .vocab-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s; }
+    .vocab-card.flipped .vocab-inner { transform: rotateY(180deg); }
+    .vocab-front, .vocab-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; }
+    .vocab-front { background: linear-gradient(135deg,#1a1e10,#1e1a0a); border: 1px solid var(--border); }
+    .vocab-back { background: linear-gradient(135deg,#1a2a10,#1e2010); border: 1px solid var(--accent); transform: rotateY(180deg); }
+    .vocab-word { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+    .vocab-pos { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+    .vocab-hint { font-size: .78rem; color: var(--muted); margin-top: .5rem; }
+    .vocab-def { font-size: .85rem; color: var(--text); line-height: 1.5; }
+    .vocab-example { font-size: .78rem; color: var(--muted); margin-top: .5rem; font-style: italic; }
+    .flip-hint { font-size: .72rem; color: var(--muted); text-align: right; margin-top: .4rem; }
+    .question-block { margin-bottom: 1.6rem; }
+    .question-text { font-size: .97rem; font-weight: 600; margin-bottom: .8rem; }
+    .question-num { display: inline-block; background: var(--accent); color: #000; border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 24px; font-size: .8rem; margin-right: .5rem; }
+    .options { display: flex; flex-direction: column; gap: .5rem; }
+    .option-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1rem; text-align: left; cursor: pointer; color: var(--text); font-size: .92rem; transition: all .2s; display: flex; align-items: center; gap: .7rem; }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(232,160,32,.08); }
+    .option-btn.correct { border-color: var(--green); background: rgba(67,217,140,.12); color: var(--green); }
+    .option-btn.wrong { border-color: var(--red); background: rgba(255,92,92,.12); color: var(--red); }
+    .option-btn:disabled { cursor: default; }
+    .option-letter { width: 26px; height: 26px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+    .feedback-msg { margin-top: .6rem; padding: .6rem .9rem; border-radius: 8px; font-size: .88rem; display: none; }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.correct { background: rgba(67,217,140,.1); color: var(--green); border: 1px solid rgba(67,217,140,.3); }
+    .feedback-msg.wrong { background: rgba(255,92,92,.1); color: var(--red); border: 1px solid rgba(255,92,92,.3); }
+    /* True/False/Not Stated */
+    .tfs-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: .9rem; }
+    .tfs-statement { font-size: .95rem; margin-bottom: .7rem; }
+    .tfs-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .tfs-btn { padding: .4rem .9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: .85rem; font-weight: 600; transition: all .2s; }
+    .tfs-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+    .tfs-btn.selected-correct { background: rgba(67,217,140,.15); border-color: var(--green); color: var(--green); }
+    .tfs-btn.selected-wrong { background: rgba(255,92,92,.15); border-color: var(--red); color: var(--red); }
+    .tfs-btn.reveal-correct { background: rgba(67,217,140,.15); border-color: var(--green); color: var(--green); }
+    .tfs-feedback { font-size: .82rem; margin-top: .5rem; display: none; }
+    .tfs-feedback.show { display: block; }
+    .fitb-sentence { font-size: .97rem; line-height: 2.4; color: #cdd0e0; margin-bottom: .8rem; }
+    .blank-input { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: .25rem .6rem; color: var(--text); font-size: .95rem; width: 160px; text-align: center; transition: border-color .2s; outline: none; }
+    .blank-input:focus { border-color: var(--accent); }
+    .blank-input.correct { border-color: var(--green); background: rgba(67,217,140,.1); }
+    .blank-input.wrong { border-color: var(--red); background: rgba(255,92,92,.1); }
+    .score-box { background: linear-gradient(135deg,#1e2238,#252a45); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1.4rem; text-align: center; margin-top: 1.2rem; display: none; }
+    .score-box.show { display: block; }
+    .score-big { font-size: 3rem; font-weight: 800; color: var(--accent); }
+    .score-label { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+    .teacher-panel { background: rgba(67,217,140,.05); border: 1px solid rgba(67,217,140,.25); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin-bottom: 1.4rem; display: none; }
+    .teacher-panel.show { display: block; }
+    .teacher-panel h4 { color: var(--green); margin-bottom: .8rem; font-size: .95rem; }
+    .answer-key { font-size: .88rem; color: #b0e0c8; line-height: 1.8; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.4rem; border-radius: 10px; font-size: .9rem; font-weight: 600; cursor: pointer; border: none; transition: all .2s; }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: #f0b030; transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-group { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .discussion-q { background: var(--surface); border-left: 3px solid var(--accent2); border-radius: 0 10px 10px 0; padding: 1rem 1.2rem; margin-bottom: .9rem; font-size: .95rem; }
+    .level-badge { display: inline-block; font-size: .7rem; font-weight: 700; padding: .15rem .55rem; border-radius: 20px; margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .5px; }
+    .recall { background: rgba(108,99,255,.2); color: #a09fff; }
+    .analysis { background: rgba(232,160,32,.2); color: var(--accent); }
+    .evaluate { background: rgba(192,57,43,.2); color: #e07060; }
+    .create { background: rgba(67,217,140,.2); color: var(--green); }
+    .writing-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1.2rem; }
+    .writing-prompt { font-size: .95rem; color: var(--text); margin-bottom: 1rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+    .writing-tips { font-size: .82rem; color: var(--muted); margin-bottom: 1rem; direction: rtl; text-align: right; }
+    .word-count-bar { font-size: .78rem; color: var(--muted); margin-top: .5rem; text-align: right; }
+    textarea.writing-area { width: 100%; min-height: 140px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .9rem; color: var(--text); font-size: .93rem; font-family: inherit; line-height: 1.7; resize: vertical; outline: none; transition: border-color .2s; }
+    textarea.writing-area:focus { border-color: var(--accent); }
+    .completion-banner { background: linear-gradient(135deg,#1a2a10,#1e3010); border: 2px solid var(--green); border-radius: var(--radius); padding: 2rem; text-align: center; margin-bottom: 1.4rem; display: none; }
+    .completion-banner.show { display: block; }
+    .completion-banner h2 { color: var(--green); font-size: 1.5rem; margin-bottom: .5rem; }
+    .next-lesson-box { background: rgba(232,160,32,.1); border: 1px solid var(--accent); border-radius: 12px; padding: 1rem 1.4rem; margin-top: 1.2rem; text-align: right; direction: rtl; }
+    .tooltip-box { position: fixed; background: #1e2238; border: 1px solid var(--accent); border-radius: 10px; padding: .6rem .9rem; max-width: 260px; font-size: .85rem; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 9999; box-shadow: var(--shadow); }
+    .tooltip-box.visible { opacity: 1; }
+    .tooltip-word { font-weight: 700; color: var(--accent); margin-bottom: .25rem; }
+    @media (max-width:600px) { main { padding: 1rem; } header { padding: 0 1rem; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span style="color:var(--text)">שיעור אנגלית</span>
+    <span style="color:var(--muted)">·</span>
+    <span style="color:var(--accent)">Passover Unit</span>
+    <span class="logo-badge">שיעור 3 / 5</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <span class="unit-badge">B2 / C1</span>
+    <div class="teacher-toggle" id="teacherToggle" onclick="toggleTeacher()">
+      <div class="dot"></div><span id="teacherLabel">מצב מורה</span>
+    </div>
+  </div>
+</header>
+<div class="unit-strip">
+  <span>יחידת הוראה: <strong style="color:var(--accent)">Passover — Freedom, Values & Tradition</strong></span>
+  <div class="unit-lessons">
+    <div class="unit-dot done">1</div>
+    <div class="unit-dot done">2</div>
+    <div class="unit-dot current">3</div>
+    <div class="unit-dot">4</div>
+    <div class="unit-dot">5</div>
+  </div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 6 חלקים הושלמו</div>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showSection(0,this)" id="tab0">📖 קריאה <span class="num" id="n0">1</span></button>
+  <button class="tab-btn" onclick="showSection(1,this)" id="tab1">🃏 אוצר מילים <span class="num" id="n1">2</span></button>
+  <button class="tab-btn" onclick="showSection(2,this)" id="tab2">✅ הבנת הנקרא <span class="num" id="n2">3</span></button>
+  <button class="tab-btn" onclick="showSection(3,this)" id="tab3">⚖️ נכון/לא נכון <span class="num" id="n3">4</span></button>
+  <button class="tab-btn" onclick="showSection(4,this)" id="tab4">✏️ השלמת מילים <span class="num" id="n4">5</span></button>
+  <button class="tab-btn" onclick="showSection(5,this)" id="tab5">💬 דיון וכתיבה <span class="num" id="n5">6</span></button>
+</div>
+<main>
+
+<!-- SECTION 0: READING -->
+<div class="section active" id="sec0">
+  <div class="card">
+    <div class="card-title"><span>📖</span> קטע קריאה — Lesson 3: Moses — Leadership, Identity & Courage</div>
+    <div class="instr-he">נושא השיעור: <strong style="color:var(--text)">משה — ממנסיך לנביא</strong> | זהות, מנהיגות מהססת, ואומץ</div>
+    <div class="instr-tip">💡 העבר את העכבר מעל <span style="border-bottom:1px dashed var(--accent);color:var(--accent)">מילים מסומנות</span> לקבלת הגדרה מיידית</div>
+    <div class="passage">
+      <p>Moses is one of the most complex and <span class="highlight" data-word="compelling" data-def="powerfully interesting; impossible to ignore">compelling</span> figures in religious history. Born a Hebrew slave but raised as an Egyptian prince, he lived a life defined by <span class="highlight" data-word="dual identity" data-def="having two different cultural or social identities simultaneously">dual identity</span> — belonging fully to neither world. This tension between who he was by birth and who he became by upbringing would shape his entire life and mission.</p>
+      <p>The turning point came when Moses witnessed an Egyptian guard beating a Hebrew slave. In a moment of <span class="highlight" data-word="impulsive" data-def="acting suddenly without careful thought; driven by emotion">impulsive</span> rage, he killed the guard and fled Egypt. Living as a <span class="highlight" data-word="fugitive" data-def="a person who has escaped from captivity or is hiding to avoid punishment">fugitive</span> in the desert of Midian, he became a shepherd — a humble life far removed from the palace. It was here, in this <span class="highlight" data-word="exile" data-def="the state of being barred from one's native country; living away from home">exile</span>, that God appeared to him in the form of a burning bush that was not consumed by the flames.</p>
+      <p>What is remarkable about Moses's response to God's call is his <span class="highlight" data-word="reluctance" data-def="unwillingness; hesitation to do something">reluctance</span>. Unlike the confident heroes of many traditions, Moses argued back. He said he was not a good speaker. He asked who he was to lead a nation. He begged God to send someone else. This <span class="highlight" data-word="humility" data-def="a modest view of one's own importance; not being arrogant">humility</span> — or perhaps self-doubt — is one of the qualities that makes Moses such a human and <span class="highlight" data-word="relatable" data-def="easy to understand or feel sympathy with; similar to one's own experience">relatable</span> figure.</p>
+      <p>Yet Moses did accept the mission. He returned to Egypt, <span class="highlight" data-word="confronted" data-def="faced a difficult situation or person directly and boldly">confronted</span> Pharaoh repeatedly, led the Israelites through the desert for forty years, and received the Torah at Mount Sinai. His story is not one of a born hero, but of an <span class="highlight" data-word="ordinary" data-def="with no special or distinctive features; normal">ordinary</span> person who found extraordinary <span class="highlight" data-word="perseverance" data-def="continued effort to do something despite difficulty or delay in achieving success">perseverance</span>. Leadership, the story suggests, is not about being fearless — it is about acting despite fear.</p>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp0">
+    <h4>🎓 הערות מורה — קריאה</h4>
+    <div class="answer-key">
+      <strong>נושא מרכזי:</strong> מנהיגות מהססת — Moses as a reluctant leader<br><br>
+      <strong>שאלת חימום:</strong> "Think of a leader you admire. Were they always confident, or did they have doubts?"<br><br>
+      <strong>נקודה ספרותית:</strong> הטקסט מציג את משה כדמות מורכבת עם זהות כפולה — נושא מצוין לקשר לחיי התלמידים (זהות, שייכות, ספק עצמי).<br><br>
+      <strong>קישור לשיעור הבא:</strong> שיעור 4 יעסוק בעבדות וחירות — מהמקרא לעולם המודרני.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="window.location.href='passover_lesson2.html'">→ חזרה לשיעור 2</button>
+    <button class="btn btn-primary" onclick="markDone(0); showSection(1, document.getElementById('tab1'))">הבא: אוצר מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 1: VOCABULARY -->
+<div class="section" id="sec1">
+  <div class="card">
+    <div class="card-title"><span>🃏</span> אוצר מילים — 10 מילות מפתח</div>
+    <div class="instr-he">10 מילים מרכזיות מהטקסט ברמה B2–C1</div>
+    <div class="instr-tip">💡 לחץ על כל כרטיסייה לגילוי ההגדרה ומשפט לדוגמה</div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+  <div class="teacher-panel" id="tp1">
+    <h4>🎓 הערות מורה — אוצר מילים</h4>
+    <div class="answer-key">
+      <strong>הגייה:</strong> reluctance /rɪˈlʌk.təns/ | perseverance /ˌpɜː.sɪˈvɪə.rəns/ | humility /hjuːˈmɪl.ɪ.ti/ | fugitive /ˈfjuː.dʒɪ.tɪv/<br><br>
+      <strong>פעילות:</strong> בקש מהתלמידים לבחור 2 מילים ולהסביר כיצד הן מתארות מנהיג טוב — או מנהיג גרוע.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(0, document.getElementById('tab0'))">→ חזרה לקריאה</button>
+    <button class="btn btn-primary" onclick="markDone(1); showSection(2, document.getElementById('tab2'))">הבא: הבנת הנקרא ←</button>
+  </div>
+</div>
+
+<!-- SECTION 2: COMPREHENSION -->
+<div class="section" id="sec2">
+  <div class="card">
+    <div class="card-title"><span>✅</span> שאלות הבנת הנקרא</div>
+    <div class="instr-he">6 שאלות בחירה מרובה על הטקסט</div>
+    <div class="instr-tip">💡 בחר תשובה — תקבל פידבק מיידי</div>
+    <div id="quizContainer"></div>
+    <div class="score-box" id="scoreBox">
+      <div class="score-big" id="scoreBig"></div>
+      <div class="score-label" id="scoreLabel"></div>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp2">
+    <h4>🎓 הערות מורה — הבנת הנקרא</h4>
+    <div class="answer-key" id="answerKey2"></div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(1, document.getElementById('tab1'))">→ חזרה לאוצר מילים</button>
+    <button class="btn btn-primary" onclick="markDone(2); showSection(3, document.getElementById('tab3'))">הבא: נכון/לא נכון ←</button>
+  </div>
+</div>
+
+<!-- SECTION 3: TRUE/FALSE/NOT STATED -->
+<div class="section" id="sec3">
+  <div class="card">
+    <div class="card-title"><span>⚖️</span> נכון / לא נכון / לא מוזכר בטקסט</div>
+    <div class="instr-he">קרא כל משפט והחלט: האם הוא נכון לפי הטקסט, לא נכון, או לא מוזכר כלל?</div>
+    <div class="instr-tip">💡 "לא מוזכר" פירושו שהמידע לא מופיע בטקסט — גם אם הוא נכון בפועל</div>
+    <div id="tfsContainer"></div>
+    <div class="score-box" id="tfsScoreBox">
+      <div class="score-big" id="tfsScoreBig"></div>
+      <div class="score-label" id="tfsScoreLabel"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkTfs()">בדוק תשובות</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp3">
+    <h4>🎓 הערות מורה — נכון/לא נכון/לא מוזכר</h4>
+    <div class="answer-key">
+      <strong>תשובות:</strong><br>
+      1. True | 2. False (he fled to Midian, not Sinai) | 3. Not Stated (the text doesn't mention his age) | 4. True | 5. False (he argued and showed reluctance) | 6. Not Stated (the text doesn't mention Aaron) | 7. True | 8. Not Stated (the text doesn't mention the burning bush location specifically as Sinai)<br><br>
+      <strong>טיפ:</strong> "Not Stated" הוא המאתגר ביותר — תלמידים נוטים לבלבל בין ידע כללי לבין מה שכתוב בטקסט.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(2, document.getElementById('tab2'))">→ חזרה להבנת הנקרא</button>
+    <button class="btn btn-primary" onclick="markDone(3); showSection(4, document.getElementById('tab4'))">הבא: השלמת מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 4: FILL IN THE BLANK -->
+<div class="section" id="sec4">
+  <div class="card">
+    <div class="card-title"><span>✏️</span> השלמת מילים</div>
+    <div class="instr-he">השלם כל משפט עם המילה המתאימה מבנק המילים</div>
+    <div class="instr-tip">💡 כתוב את המילה בדיוק כפי שהיא מופיעה בבנק</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.2rem;margin-bottom:1.4rem;font-size:.9rem;color:var(--muted);">
+      <strong style="color:var(--text);">בנק מילים:</strong>&nbsp;
+      <span style="color:var(--accent)">reluctance &nbsp;·&nbsp; exile &nbsp;·&nbsp; humility &nbsp;·&nbsp; confronted &nbsp;·&nbsp; perseverance &nbsp;·&nbsp; fugitive &nbsp;·&nbsp; impulsive &nbsp;·&nbsp; relatable</span>
+    </div>
+    <div id="fitbContainer"></div>
+    <div class="score-box" id="fitbScoreBox">
+      <div class="score-big" id="fitbScoreBig"></div>
+      <div class="score-label" id="fitbScoreLabel"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkFitb()">בדוק תשובות</button>
+      <button class="btn btn-secondary" onclick="resetFitb()">אפס</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp4">
+    <h4>🎓 הערות מורה — השלמת מילים</h4>
+    <div class="answer-key">
+      <strong>תשובות:</strong> 1. exile &nbsp;2. impulsive &nbsp;3. fugitive &nbsp;4. reluctance &nbsp;5. humility &nbsp;6. confronted &nbsp;7. perseverance &nbsp;8. relatable
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(3, document.getElementById('tab3'))">→ חזרה לנכון/לא נכון</button>
+    <button class="btn btn-primary" onclick="markDone(4); showSection(5, document.getElementById('tab5'))">הבא: דיון וכתיבה ←</button>
+  </div>
+</div>
+
+<!-- SECTION 5: DISCUSSION + WRITING -->
+<div class="section" id="sec5">
+  <div class="card">
+    <div class="card-title"><span>💬</span> שאלות לדיון — Bloom's Taxonomy</div>
+    <div class="instr-he">8 שאלות דיון — מרמת זיכרון עד יצירה</div>
+    <div class="instr-tip">💡 דונו בזוגות. הצבעים מסמנים את רמת החשיבה</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>According to the text, what two worlds did Moses belong to? How did this shape his identity?</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>What event caused Moses to flee Egypt, and where did he go?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>Moses showed reluctance when God called him. What does this tell us about his character? Is reluctance a weakness or a strength in a leader?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>The text says Moses had a "dual identity." How might this have made him both a better and a worse leader?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>"Leadership is not about being fearless — it is about acting despite fear." Do you agree with this idea? Can you think of a modern leader who fits this description?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>Moses killed a man before becoming a leader. Does a person's past mistakes disqualify them from leadership? What conditions, if any, allow for redemption?</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Write a short internal monologue (5–6 sentences) from Moses's perspective at the burning bush — his doubts, fears, and the moment he decided to accept the mission.</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Think of a modern situation where someone with a "dual identity" (e.g. an immigrant, a mixed-heritage person) became a leader or advocate. How did their background help them?</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>✍️</span> תרגיל כתיבה — תוצר ביניים</div>
+    <div class="writing-box">
+      <div class="writing-prompt">
+        <strong>Writing Task (80–100 words):</strong><br><br>
+        What makes a good leader? Using Moses as your main example, write a paragraph arguing for <strong>one quality</strong> you believe is the most important in a leader. Use at least <strong>three vocabulary words</strong> from this lesson.
+      </div>
+      <div class="writing-tips">
+        <strong style="color:var(--accent)">💡 טיפים לכתיבה:</strong>
+        <ul style="padding-right:1.2rem;margin-top:.4rem">
+          <li>בחר תכונה אחת ספציפית (לא רשימה)</li>
+          <li>השתמש בדוגמה מהטקסט לתמיכה</li>
+          <li>הוסף דוגמה מודרנית אם אפשר</li>
+          <li>סיים עם משפט מסכם חזק</li>
+        </ul>
+      </div>
+      <textarea class="writing-area" id="writingArea" placeholder="Write your response here (80–100 words)..." oninput="updateWordCount()"></textarea>
+      <div class="word-count-bar" id="wordCount">מילים: 0 / 80–100</div>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp5">
+    <h4>🎓 הערות מורה — דיון וכתיבה</h4>
+    <div class="answer-key">
+      <strong>Bloom's:</strong> Recall (1–2) → Analysis (3–4) → Evaluate (5–6) → Create (7–8)<br><br>
+      <strong>שפת גישור:</strong> <em>Moses demonstrates… / His reluctance suggests… / This quality is important because… / In contrast to…</em><br><br>
+      <strong>קישור לשיעור הבא:</strong> שיעור 4 — עבדות וחירות: מהמקרא לעולם המודרני.
+    </div>
+  </div>
+  <div class="completion-banner" id="completionBanner">
+    <h2>🎉 סיימת את שיעור 3!</h2>
+    <p style="direction:rtl">כל הכבוד — חקרת את דמותו של משה לעומק.</p>
+    <div class="next-lesson-box">
+      <strong>שיעור 4 — Slavery & Freedom: Then and Now</strong><br>
+      <span style="font-size:.85rem;color:var(--muted)">מעבדות מצרים לצורות עבדות מודרניות — פליטים, אפליה, כבוד אנושי</span>
+      <div style="margin-top:1rem;text-align:center">
+        <a href="passover_lesson4.html" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#000;font-weight:700;font-size:.95rem;padding:.7rem 1.6rem;border-radius:10px;text-decoration:none" onmouseover="this.style.background='#f0b030'" onmouseout="this.style.background='var(--accent)'">עבור לשיעור 4 ←</a>
+      </div>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(4, document.getElementById('tab4'))">→ חזרה להשלמת מילים</button>
+    <button class="btn btn-primary" onclick="markDone(5); document.getElementById('completionBanner').classList.add('show')">✓ סמן כהושלם</button>
+  </div>
+</div>
+</main>
+<div class="tooltip-box" id="tooltip"><div class="tooltip-word" id="ttWord"></div><div class="tooltip-def" id="ttDef"></div></div>
+<script>
+let teacherMode=false;
+const done=[false,false,false,false,false,false];
+function toggleTeacher(){teacherMode=!teacherMode;document.getElementById('teacherToggle').classList.toggle('active',teacherMode);document.getElementById('teacherLabel').textContent=teacherMode?'מצב מורה פעיל ✓':'מצב מורה';document.querySelectorAll('.teacher-panel').forEach(p=>p.classList.toggle('show',teacherMode));}
+function showSection(idx,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('sec'+idx).classList.add('active');btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function markDone(idx){done[idx]=true;const count=done.filter(Boolean).length;document.getElementById('progressBar').style.width=(count/done.length*100)+'%';document.getElementById('progressLabel').textContent=count+' / '+done.length+' חלקים הושלמו';document.getElementById('n'+idx).textContent='✓';document.getElementById('tab'+idx).classList.add('done');}
+const tooltip=document.getElementById('tooltip');
+document.querySelectorAll('.highlight').forEach(el=>{el.addEventListener('mouseenter',()=>{document.getElementById('ttWord').textContent=el.dataset.word;document.getElementById('ttDef').textContent=el.dataset.def;tooltip.classList.add('visible');});el.addEventListener('mousemove',e=>{tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY-10)+'px';});el.addEventListener('mouseleave',()=>tooltip.classList.remove('visible'));});
+const vocab=[
+  {word:'dual identity',pos:'noun phrase',hint:'belonging to two worlds',def:'Having two different cultural or social identities simultaneously.',ex:'"Moses lived with a dual identity — Hebrew by birth, Egyptian by upbringing."'},
+  {word:'impulsive',pos:'adjective',hint:'acting without thinking',def:'Acting suddenly without careful thought; driven by emotion.',ex:'"His impulsive decision to kill the guard changed the course of his life."'},
+  {word:'fugitive',pos:'noun',hint:'someone hiding from the law',def:'A person who has escaped from captivity or is hiding to avoid punishment.',ex:'"As a fugitive in Midian, Moses lived a simple life as a shepherd."'},
+  {word:'exile',pos:'noun',hint:'living away from home',def:'The state of being barred from one\'s native country; living away from home.',ex:'"His years of exile in the desert gave Moses time to reflect and change."'},
+  {word:'reluctance',pos:'noun',hint:'unwillingness',def:'Unwillingness to do something; hesitation.',ex:'"Moses\'s reluctance to accept God\'s mission shows his humility and self-doubt."'},
+  {word:'humility',pos:'noun',hint:'modesty, not arrogance',def:'A modest view of one\'s own importance; not being arrogant.',ex:'"His humility — asking \'Who am I to lead?\' — makes Moses a relatable figure."'},
+  {word:'confronted',pos:'verb (past)',hint:'faced boldly',def:'Faced a difficult situation or person directly and boldly.',ex:'"Moses confronted Pharaoh repeatedly, demanding the release of the slaves."'},
+  {word:'perseverance',pos:'noun',hint:'continuing despite difficulty',def:'Continued effort to do something despite difficulty or delay.',ex:'"Leading the Israelites for forty years required extraordinary perseverance."'},
+  {word:'relatable',pos:'adjective',hint:'easy to identify with',def:'Easy to understand or feel sympathy with; similar to one\'s own experience.',ex:'"Moses is relatable because he doubted himself before becoming a great leader."'},
+  {word:'ordinary',pos:'adjective',hint:'not special at first',def:'With no special or distinctive features; normal.',ex:'"His story shows that ordinary people can achieve extraordinary things."'},
+];
+const grid=document.getElementById('vocabGrid');
+vocab.forEach(v=>{const card=document.createElement('div');card.className='vocab-card';card.innerHTML=`<div class="vocab-inner"><div class="vocab-front"><div class="vocab-word">${v.word}</div><div class="vocab-pos">${v.pos}</div><div class="vocab-hint">${v.hint}</div><div class="flip-hint">לחץ להפיכה ↻</div></div><div class="vocab-back"><div class="vocab-def">${v.def}</div><div class="vocab-example">${v.ex}</div></div></div>`;card.addEventListener('click',()=>card.classList.toggle('flipped'));grid.appendChild(card);});
+const questions=[
+  {q:'What best describes Moses\'s background according to the text?',opts:['He was born an Egyptian prince','He was born a Hebrew slave but raised as an Egyptian prince','He was born in Midian and raised in Egypt','He was a Hebrew slave who escaped to Midian'],correct:1,explanation:'The text states: "Born a Hebrew slave but raised as an Egyptian prince."'},
+  {q:'What caused Moses to flee Egypt?',opts:['He was ordered to leave by Pharaoh','He killed an Egyptian guard who was beating a Hebrew slave','He refused to follow Egyptian religious customs','He was caught helping slaves escape'],correct:1,explanation:'The text states: "he witnessed an Egyptian guard beating a Hebrew slave. In a moment of impulsive rage, he killed the guard and fled Egypt."'},
+  {q:'How does the text describe Moses\'s response to God\'s call?',opts:['He accepted immediately with great confidence','He was reluctant and argued back, asking God to send someone else','He was frightened and ran away','He was grateful and prepared carefully'],correct:1,explanation:'The text states: "Moses argued back. He said he was not a good speaker... He begged God to send someone else."'},
+  {q:'What does the text suggest is the main lesson of Moses\'s story?',opts:['Only chosen people can become great leaders','Leadership requires being fearless from birth','Leadership means acting despite fear, not the absence of fear','Humility is a weakness in a leader'],correct:2,explanation:'The text concludes: "Leadership, the story suggests, is not about being fearless — it is about acting despite fear."'},
+  {q:'What is the meaning of "dual identity" as used in the text?',opts:['Having two names','Belonging fully to neither of two worlds','Being able to speak two languages','Having two different jobs'],correct:1,explanation:'The text describes Moses as "belonging fully to neither world" — neither fully Hebrew nor fully Egyptian.'},
+  {q:'The word "perseverance" (paragraph 4) means:',opts:['Physical strength','Natural talent','Continued effort despite difficulty','Blind obedience'],correct:2,explanation:'"Perseverance" means continuing to try despite obstacles. Moses led the Israelites for forty years — a clear example of perseverance.'},
+];
+let quizScore=0,quizAnswered=0;
+const container=document.getElementById('quizContainer'),answerKey=document.getElementById('answerKey2');
+let ansKeyHTML='<strong>מפתח תשובות:</strong><br>';
+const letters=['A','B','C','D'];
+questions.forEach((q,qi)=>{
+  ansKeyHTML+=`שאלה ${qi+1}: <strong>${letters[q.correct]}</strong> — ${q.explanation}<br><br>`;
+  const block=document.createElement('div');block.className='question-block';
+  block.innerHTML=`<div class="question-text"><span class="question-num">${qi+1}</span>${q.q}</div><div class="options" id="opts${qi}"></div><div class="feedback-msg" id="fb${qi}"></div>`;
+  container.appendChild(block);
+  const optsDiv=block.querySelector(`#opts${qi}`);
+  q.opts.forEach((opt,oi)=>{
+    const btn=document.createElement('button');btn.className='option-btn';
+    btn.innerHTML=`<span class="option-letter">${letters[oi]}</span>${opt}`;
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      optsDiv.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+      const fb=document.getElementById('fb'+qi);
+      if(oi===q.correct){btn.classList.add('correct');fb.textContent='✓ נכון! '+q.explanation;fb.className='feedback-msg show correct';quizScore++;}
+      else{btn.classList.add('wrong');optsDiv.querySelectorAll('.option-btn')[q.correct].classList.add('correct');fb.textContent='✗ לא מדויק. '+q.explanation;fb.className='feedback-msg show wrong';}
+      quizAnswered++;
+      if(quizAnswered===questions.length){const pct=Math.round(quizScore/questions.length*100);document.getElementById('scoreBig').textContent=quizScore+' / '+questions.length;document.getElementById('scoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 כדאי לחזור! ('+pct+'%)';document.getElementById('scoreBox').classList.add('show');}
+    });
+    optsDiv.appendChild(btn);
+  });
+});
+answerKey.innerHTML=ansKeyHTML;
+
+// TFS
+const tfsData=[
+  {statement:'Moses was born a Hebrew slave and raised as an Egyptian prince.',answer:'true',explanation:'Stated directly in paragraph 1.'},
+  {statement:'After killing the guard, Moses fled to Mount Sinai.',answer:'false',explanation:'The text says he fled to Midian, not Sinai.'},
+  {statement:'Moses was thirty years old when he fled Egypt.',answer:'not stated',explanation:'The text does not mention Moses\'s age at any point.'},
+  {statement:'Moses showed reluctance when God called him to lead the Israelites.',answer:'true',explanation:'The text describes his reluctance in detail in paragraph 3.'},
+  {statement:'Moses accepted God\'s mission immediately and with great confidence.',answer:'false',explanation:'The text says the opposite — he argued, hesitated, and begged God to send someone else.'},
+  {statement:'Moses\'s brother Aaron helped him speak to Pharaoh.',answer:'not stated',explanation:'Aaron is not mentioned in this text, even though this is historically known.'},
+  {statement:'The text suggests that Moses\'s humility makes him a relatable figure.',answer:'true',explanation:'The text states: "This humility... is one of the qualities that makes Moses such a human and relatable figure."'},
+  {statement:'The burning bush appeared to Moses on Mount Sinai.',answer:'not stated',explanation:'The text mentions the burning bush but does not specify its location as Sinai.'},
+];
+const tfsContainer=document.getElementById('tfsContainer');
+let tfsAnswers=new Array(tfsData.length).fill(null);
+tfsData.forEach((item,i)=>{
+  const block=document.createElement('div');block.className='tfs-block';
+  block.innerHTML=`<div class="tfs-statement"><strong>${i+1}.</strong> ${item.statement}</div><div class="tfs-btns"><button class="tfs-btn" onclick="selectTfs(${i},'true',this)">✓ True</button><button class="tfs-btn" onclick="selectTfs(${i},'false',this)">✗ False</button><button class="tfs-btn" onclick="selectTfs(${i},'not stated',this)">? Not Stated</button></div><div class="tfs-feedback" id="tfsfb${i}"></div>`;
+  tfsContainer.appendChild(block);
+});
+function selectTfs(i,val,btn){
+  tfsAnswers[i]=val;
+  const btns=btn.parentElement.querySelectorAll('.tfs-btn');
+  btns.forEach(b=>{b.classList.remove('selected-correct','selected-wrong');b.style.opacity='0.5';});
+  btn.style.opacity='1';
+  btn.classList.add('selected-correct');
+}
+let tfsChecked=false;
+function checkTfs(){
+  if(tfsChecked)return;tfsChecked=true;
+  let correct=0;
+  tfsData.forEach((item,i)=>{
+    const fb=document.getElementById('tfsfb'+i);
+    const btns=tfsContainer.querySelectorAll('.tfs-block')[i].querySelectorAll('.tfs-btn');
+    btns.forEach(b=>{
+      const bval=b.textContent.includes('True')?'true':b.textContent.includes('False')?'false':'not stated';
+      if(bval===item.answer){b.classList.add('reveal-correct');b.style.opacity='1';}
+    });
+    if(tfsAnswers[i]===item.answer){correct++;fb.textContent='✓ נכון! '+item.explanation;fb.className='tfs-feedback show';fb.style.color='var(--green)';}
+    else{fb.textContent='✗ התשובה הנכונה: '+(item.answer==='true'?'True':item.answer==='false'?'False':'Not Stated')+'. '+item.explanation;fb.className='tfs-feedback show';fb.style.color='var(--red)';}
+  });
+  const pct=Math.round(correct/tfsData.length*100);
+  document.getElementById('tfsScoreBig').textContent=correct+' / '+tfsData.length;
+  document.getElementById('tfsScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';
+  document.getElementById('tfsScoreBox').classList.add('show');
+}
+const fitbData=[
+  {before:'After years of',blank:'exile',after:'in Midian, Moses was ready to return and face his past.'},
+  {before:'His',blank:'impulsive',after:'decision to kill the guard changed the entire course of his life.'},
+  {before:'As a',blank:'fugitive',after:'in the desert, Moses had time to reflect on who he truly was.'},
+  {before:'Moses showed great',blank:'reluctance',after:'when God asked him to lead — he did not feel worthy.'},
+  {before:'His',blank:'humility',after:'— asking "Who am I?" — is what makes him such a powerful figure.'},
+  {before:'Moses',blank:'confronted',after:'Pharaoh again and again, despite the enormous risks.'},
+  {before:'Leading a nation through the desert for forty years required extraordinary',blank:'perseverance',after:'.'},
+  {before:'Moses is',blank:'relatable',after:'because he doubted himself before becoming one of history\'s greatest leaders.'},
+];
+const fitbCont=document.getElementById('fitbContainer');
+fitbData.forEach((item,i)=>{const p=document.createElement('div');p.className='fitb-sentence';p.innerHTML=`<strong>${i+1}.</strong> ${item.before} <input class="blank-input" id="fitb${i}" type="text" autocomplete="off" spellcheck="false" placeholder="..."> ${item.after}`;fitbCont.appendChild(p);});
+function checkFitb(){let correct=0;fitbData.forEach((item,i)=>{const inp=document.getElementById('fitb'+i);const val=inp.value.trim().toLowerCase();inp.classList.remove('correct','wrong');if(val===item.blank.toLowerCase()){inp.classList.add('correct');correct++;}else inp.classList.add('wrong');});const pct=Math.round(correct/fitbData.length*100);document.getElementById('fitbScoreBig').textContent=correct+' / '+fitbData.length;document.getElementById('fitbScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';document.getElementById('fitbScoreBox').classList.add('show');}
+function resetFitb(){fitbData.forEach((_,i)=>{const inp=document.getElementById('fitb'+i);inp.value='';inp.classList.remove('correct','wrong');});document.getElementById('fitbScoreBox').classList.remove('show');}
+function updateWordCount(){const text=document.getElementById('writingArea').value.trim();const count=text?text.split(/\s+/).length:0;const el=document.getElementById('wordCount');el.textContent='מילים: '+count+' / 80–100';el.style.color=(count>=80&&count<=110)?'var(--green)':count>110?'var(--red)':'var(--muted)';}
+</script>
+</body>
+</html>

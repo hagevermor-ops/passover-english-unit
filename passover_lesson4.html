@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיעור אנגלית – Passover Unit | Lesson 4 of 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#0f1117;--surface:#1a1d27;--card:#21253a;--accent:#e8a020;--accent2:#c0392b;--green:#43d98c;--red:#ff5c5c;--text:#e8eaf0;--muted:#8b90a7;--border:#2e3350;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,0.4); }
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;}
+    header{background:linear-gradient(135deg,#0f0f1a,#0a0a1a);border-bottom:2px solid var(--accent);padding:0 2rem;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:64px;}
+    .logo{display:flex;align-items:center;gap:.8rem;font-size:1rem;font-weight:700;}
+    .logo-badge{background:var(--accent);color:#000;font-size:.72rem;font-weight:800;padding:.15rem .55rem;border-radius:20px;}
+    .unit-badge{background:rgba(232,160,32,.15);border:1px solid var(--accent);color:var(--accent);font-size:.78rem;font-weight:600;padding:.2rem .7rem;border-radius:20px;}
+    .teacher-toggle{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);cursor:pointer;background:var(--card);border:1px solid var(--border);border-radius:30px;padding:.35rem .9rem;transition:all .2s;}
+    .teacher-toggle:hover{border-color:var(--accent);color:var(--text);}
+    .teacher-toggle .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);transition:background .2s;}
+    .teacher-toggle.active .dot{background:var(--green);}
+    .teacher-toggle.active{border-color:var(--green);color:var(--green);}
+    .unit-strip{background:#0a0a12;border-bottom:1px solid var(--border);padding:.45rem 2rem;display:flex;align-items:center;gap:1rem;font-size:.8rem;color:var(--muted);direction:rtl;}
+    .unit-lessons{display:flex;gap:.4rem;margin-right:auto;}
+    .unit-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;border:2px solid var(--border);color:var(--muted);}
+    .unit-dot.current{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,.1);}
+    .unit-dot.done{border-color:var(--green);color:var(--green);background:rgba(67,217,140,.1);}
+    .progress-wrap{background:var(--surface);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:flex;align-items:center;gap:1rem;}
+    .progress-bar-outer{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+    .progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .5s ease;width:0%;}
+    .progress-label{font-size:.8rem;color:var(--muted);white-space:nowrap;direction:rtl;}
+    .tabs{display:flex;gap:.3rem;padding:1rem 2rem 0;border-bottom:1px solid var(--border);overflow-x:auto;}
+    .tab-btn{background:none;border:none;color:var(--muted);padding:.55rem 1.1rem;border-radius:var(--radius) var(--radius) 0 0;cursor:pointer;font-size:.9rem;font-weight:600;border:1px solid transparent;border-bottom:none;transition:all .2s;white-space:nowrap;}
+    .tab-btn:hover{color:var(--text);background:var(--card);}
+    .tab-btn.active{color:var(--accent);background:var(--card);border-color:var(--border);border-bottom-color:var(--card);margin-bottom:-1px;}
+    .tab-btn .num{display:inline-block;background:var(--border);border-radius:20px;padding:0 .45rem;font-size:.72rem;margin-left:.4rem;}
+    .tab-btn.done .num{background:var(--green);color:#000;}
+    main{max-width:860px;margin:0 auto;padding:2rem;}
+    .section{display:none;}.section.active{display:block;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow);}
+    .card-title{font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+    .instr-he{font-size:.85rem;color:var(--muted);direction:rtl;text-align:right;margin-bottom:.4rem;background:rgba(232,160,32,.06);border-right:3px solid var(--accent);padding:.5rem .8rem;border-radius:0 8px 8px 0;}
+    .instr-tip{font-size:.8rem;color:var(--muted);direction:rtl;text-align:right;margin-bottom:1.2rem;}
+    .passage{font-size:.97rem;line-height:1.9;color:#cdd0e0;}
+    .passage p{margin-bottom:1rem;}
+    .highlight{background:rgba(232,160,32,.18);border-radius:4px;padding:0 3px;cursor:help;border-bottom:1px dashed var(--accent);transition:background .2s;}
+    .highlight:hover{background:rgba(232,160,32,.35);}
+    .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+    .vocab-card{perspective:800px;height:140px;cursor:pointer;}
+    .vocab-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s;}
+    .vocab-card.flipped .vocab-inner{transform:rotateY(180deg);}
+    .vocab-front,.vocab-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:1rem;display:flex;flex-direction:column;justify-content:center;}
+    .vocab-front{background:linear-gradient(135deg,#1a1020,#1e1020);border:1px solid var(--border);}
+    .vocab-back{background:linear-gradient(135deg,#1a2020,#1e2020);border:1px solid var(--accent);transform:rotateY(180deg);}
+    .vocab-word{font-size:1.1rem;font-weight:700;color:var(--accent);}
+    .vocab-pos{font-size:.75rem;color:var(--muted);margin-top:.2rem;}
+    .vocab-hint{font-size:.78rem;color:var(--muted);margin-top:.5rem;}
+    .vocab-def{font-size:.85rem;color:var(--text);line-height:1.5;}
+    .vocab-example{font-size:.78rem;color:var(--muted);margin-top:.5rem;font-style:italic;}
+    .flip-hint{font-size:.72rem;color:var(--muted);text-align:right;margin-top:.4rem;}
+    .question-block{margin-bottom:1.6rem;}
+    .question-text{font-size:.97rem;font-weight:600;margin-bottom:.8rem;}
+    .question-num{display:inline-block;background:var(--accent);color:#000;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:.8rem;margin-right:.5rem;}
+    .options{display:flex;flex-direction:column;gap:.5rem;}
+    .option-btn{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;text-align:left;cursor:pointer;color:var(--text);font-size:.92rem;transition:all .2s;display:flex;align-items:center;gap:.7rem;}
+    .option-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(232,160,32,.08);}
+    .option-btn.correct{border-color:var(--green);background:rgba(67,217,140,.12);color:var(--green);}
+    .option-btn.wrong{border-color:var(--red);background:rgba(255,92,92,.12);color:var(--red);}
+    .option-btn:disabled{cursor:default;}
+    .option-letter{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0;}
+    .feedback-msg{margin-top:.6rem;padding:.6rem .9rem;border-radius:8px;font-size:.88rem;display:none;}
+    .feedback-msg.show{display:block;}
+    .feedback-msg.correct{background:rgba(67,217,140,.1);color:var(--green);border:1px solid rgba(67,217,140,.3);}
+    .feedback-msg.wrong{background:rgba(255,92,92,.1);color:var(--red);border:1px solid rgba(255,92,92,.3);}
+    /* Categorise activity */
+    .cat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.2rem;}
+    .cat-col{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;min-height:120px;}
+    .cat-col-title{font-size:.85rem;font-weight:700;text-align:center;margin-bottom:.7rem;padding:.3rem .6rem;border-radius:8px;}
+    .cat-ancient{background:rgba(192,57,43,.2);color:#e07060;}
+    .cat-modern{background:rgba(108,99,255,.2);color:#a09fff;}
+    .cat-both{background:rgba(232,160,32,.2);color:var(--accent);}
+    .cat-drop-zone{min-height:60px;border:2px dashed var(--border);border-radius:8px;padding:.5rem;display:flex;flex-direction:column;gap:.4rem;}
+    .cat-drop-zone.drag-over{border-color:var(--accent);background:rgba(232,160,32,.05);}
+    .cat-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.5rem .7rem;font-size:.82rem;cursor:grab;transition:all .2s;user-select:none;}
+    .cat-item:hover{border-color:var(--accent);}
+    .cat-item.correct-cat{border-color:var(--green);background:rgba(67,217,140,.1);}
+    .cat-item.wrong-cat{border-color:var(--red);background:rgba(255,92,92,.1);}
+    .cat-bank{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;}
+    .fitb-sentence{font-size:.97rem;line-height:2.4;color:#cdd0e0;margin-bottom:.8rem;}
+    .blank-input{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.25rem .6rem;color:var(--text);font-size:.95rem;width:160px;text-align:center;transition:border-color .2s;outline:none;}
+    .blank-input:focus{border-color:var(--accent);}
+    .blank-input.correct{border-color:var(--green);background:rgba(67,217,140,.1);}
+    .blank-input.wrong{border-color:var(--red);background:rgba(255,92,92,.1);}
+    .score-box{background:linear-gradient(135deg,#1e2238,#252a45);border:1px solid var(--accent);border-radius:var(--radius);padding:1.4rem;text-align:center;margin-top:1.2rem;display:none;}
+    .score-box.show{display:block;}
+    .score-big{font-size:3rem;font-weight:800;color:var(--accent);}
+    .score-label{color:var(--muted);font-size:.9rem;margin-top:.3rem;}
+    .teacher-panel{background:rgba(67,217,140,.05);border:1px solid rgba(67,217,140,.25);border-radius:var(--radius);padding:1.2rem 1.4rem;margin-bottom:1.4rem;display:none;}
+    .teacher-panel.show{display:block;}
+    .teacher-panel h4{color:var(--green);margin-bottom:.8rem;font-size:.95rem;}
+    .answer-key{font-size:.88rem;color:#b0e0c8;line-height:1.8;}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+    .btn-primary{background:var(--accent);color:#000;}
+    .btn-primary:hover{background:#f0b030;transform:translateY(-1px);}
+    .btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+    .btn-secondary:hover{border-color:var(--accent);}
+    .btn-group{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem;}
+    .discussion-q{background:var(--surface);border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:.9rem;font-size:.95rem;}
+    .level-badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.15rem .55rem;border-radius:20px;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px;}
+    .recall{background:rgba(108,99,255,.2);color:#a09fff;}
+    .analysis{background:rgba(232,160,32,.2);color:var(--accent);}
+    .evaluate{background:rgba(192,57,43,.2);color:#e07060;}
+    .create{background:rgba(67,217,140,.2);color:var(--green);}
+    .writing-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.2rem;}
+    .writing-prompt{font-size:.95rem;color:var(--text);margin-bottom:1rem;border-left:3px solid var(--accent);padding-left:.9rem;}
+    textarea.writing-area{width:100%;min-height:140px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem;color:var(--text);font-size:.93rem;font-family:inherit;line-height:1.7;resize:vertical;outline:none;transition:border-color .2s;}
+    textarea.writing-area:focus{border-color:var(--accent);}
+    .word-count-bar{font-size:.78rem;color:var(--muted);margin-top:.5rem;text-align:right;}
+    .completion-banner{background:linear-gradient(135deg,#1a2a10,#1e3010);border:2px solid var(--green);border-radius:var(--radius);padding:2rem;text-align:center;margin-bottom:1.4rem;display:none;}
+    .completion-banner.show{display:block;}
+    .completion-banner h2{color:var(--green);font-size:1.5rem;margin-bottom:.5rem;}
+    .next-lesson-box{background:rgba(232,160,32,.1);border:1px solid var(--accent);border-radius:12px;padding:1rem 1.4rem;margin-top:1.2rem;text-align:right;direction:rtl;}
+    .tooltip-box{position:fixed;background:#1e2238;border:1px solid var(--accent);border-radius:10px;padding:.6rem .9rem;max-width:260px;font-size:.85rem;pointer-events:none;opacity:0;transition:opacity .15s;z-index:9999;box-shadow:var(--shadow);}
+    .tooltip-box.visible{opacity:1;}
+    .tooltip-word{font-weight:700;color:var(--accent);margin-bottom:.25rem;}
+    @media(max-width:600px){main{padding:1rem;}header{padding:0 1rem;}.cat-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span style="color:var(--text)">שיעור אנגלית</span><span style="color:var(--muted)">·</span>
+    <span style="color:var(--accent)">Passover Unit</span>
+    <span class="logo-badge">שיעור 4 / 5</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <span class="unit-badge">B2 / C1</span>
+    <div class="teacher-toggle" id="teacherToggle" onclick="toggleTeacher()"><div class="dot"></div><span id="teacherLabel">מצב מורה</span></div>
+  </div>
+</header>
+<div class="unit-strip">
+  <span>יחידת הוראה: <strong style="color:var(--accent)">Passover — Freedom, Values & Tradition</strong></span>
+  <div class="unit-lessons">
+    <div class="unit-dot done">1</div><div class="unit-dot done">2</div><div class="unit-dot done">3</div>
+    <div class="unit-dot current">4</div><div class="unit-dot">5</div>
+  </div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 6 חלקים הושלמו</div>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showSection(0,this)" id="tab0">📖 קריאה <span class="num" id="n0">1</span></button>
+  <button class="tab-btn" onclick="showSection(1,this)" id="tab1">🃏 אוצר מילים <span class="num" id="n1">2</span></button>
+  <button class="tab-btn" onclick="showSection(2,this)" id="tab2">✅ הבנת הנקרא <span class="num" id="n2">3</span></button>
+  <button class="tab-btn" onclick="showSection(3,this)" id="tab3">🗂️ סיווג <span class="num" id="n3">4</span></button>
+  <button class="tab-btn" onclick="showSection(4,this)" id="tab4">✏️ השלמת מילים <span class="num" id="n4">5</span></button>
+  <button class="tab-btn" onclick="showSection(5,this)" id="tab5">💬 דיון וכתיבה <span class="num" id="n5">6</span></button>
+</div>
+<main>
+
+<!-- SECTION 0: READING -->
+<div class="section active" id="sec0">
+  <div class="card">
+    <div class="card-title"><span>📖</span> קטע קריאה — Lesson 4: Slavery & Freedom — Then and Now</div>
+    <div class="instr-he">נושא השיעור: <strong style="color:var(--text)">עבדות וחירות — מהמקרא לעולם המודרני</strong> | פליטים, אפליה, כבוד אנושי</div>
+    <div class="instr-tip">💡 העבר את העכבר מעל <span style="border-bottom:1px dashed var(--accent);color:var(--accent)">מילים מסומנות</span> לקבלת הגדרה מיידית</div>
+    <div class="passage">
+      <p>The story of the Exodus is, at its core, a story about the struggle for human <span class="highlight" data-word="dignity" data-def="the state or quality of being worthy of honour or respect">dignity</span>. For centuries, it has served as a <span class="highlight" data-word="paradigm" data-def="a typical example or pattern; a model">paradigm</span> — a model — for people seeking freedom from <span class="highlight" data-word="oppression" data-def="prolonged cruel or unjust treatment or control">oppression</span>. From the American civil rights movement to anti-apartheid activists in South Africa, the image of a people moving from slavery to freedom has inspired <span class="highlight" data-word="liberation" data-def="the action of setting someone free from imprisonment, slavery, or oppression">liberation</span> movements around the world.</p>
+      <p>Yet slavery did not end with the Exodus. According to the International Labour Organization, over 40 million people today live in conditions of modern slavery — including forced labour, debt bondage, and human <span class="highlight" data-word="trafficking" data-def="the illegal movement of people, typically for the purposes of forced labour or sexual exploitation">trafficking</span>. These individuals are often the most <span class="highlight" data-word="vulnerable" data-def="susceptible to physical or emotional harm; in need of special care or protection">vulnerable</span> members of society: migrants, children, and people living in extreme poverty. Unlike the slavery of ancient Egypt, modern slavery often operates in the shadows, hidden within global supply chains and domestic households.</p>
+      <p>The <span class="highlight" data-word="plight" data-def="a dangerous, difficult, or otherwise unfortunate situation">plight</span> of refugees offers another parallel to the Exodus story. Today, over 100 million people have been forcibly displaced from their homes — the highest number ever recorded. Like the Israelites in Egypt, many refugees flee violence, <span class="highlight" data-word="persecution" data-def="hostility and ill-treatment, especially because of race, religion, or political beliefs">persecution</span>, and poverty, seeking safety and a new beginning. Yet they often face closed borders, <span class="highlight" data-word="discrimination" data-def="the unjust or prejudicial treatment of different categories of people">discrimination</span>, and legal barriers that prevent them from rebuilding their lives.</p>
+      <p>The Passover Haggadah commands: "In every generation, each person is obligated to see themselves as if they personally left Egypt." This instruction is not merely historical — it is a call to <span class="highlight" data-word="empathy" data-def="the ability to understand and share the feelings of another">empathy</span> and action. To remember one's own experience of suffering, the Haggadah implies, is to take <span class="highlight" data-word="responsibility" data-def="the state of being accountable for something within one's power or control">responsibility</span> for the suffering of others. Freedom, in this view, is not just a personal achievement — it is a collective <span class="highlight" data-word="obligation" data-def="an act or course of action to which a person is morally or legally bound; a duty">obligation</span>.</p>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp0">
+    <h4>🎓 הערות מורה — קריאה</h4>
+    <div class="answer-key">
+      <strong>נושא:</strong> עבדות מודרנית, פליטים, ומחויבות מוסרית<br><br>
+      <strong>שאלת חימום:</strong> "Can you think of any modern group of people whose situation reminds you of the Israelites in Egypt?"<br><br>
+      <strong>נקודה חשובה:</strong> הטקסט מקשר בין הסיפור המקראי לנושאים עכשוויים — זה מה שמעלה אותו לרמת C1.<br><br>
+      <strong>קישור לשיעור 5:</strong> שיעור 5 יעסוק בהגדה כספרות ובתוצר הסופי.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="window.location.href='passover_lesson3.html'">→ חזרה לשיעור 3</button>
+    <button class="btn btn-primary" onclick="markDone(0); showSection(1, document.getElementById('tab1'))">הבא: אוצר מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 1: VOCABULARY -->
+<div class="section" id="sec1">
+  <div class="card">
+    <div class="card-title"><span>🃏</span> אוצר מילים — 10 מילות מפתח</div>
+    <div class="instr-he">10 מילים מרכזיות מהטקסט ברמה B2–C1</div>
+    <div class="instr-tip">💡 לחץ על כל כרטיסייה לגילוי ההגדרה ומשפט לדוגמה</div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+  <div class="teacher-panel" id="tp1">
+    <h4>🎓 הערות מורה — אוצר מילים</h4>
+    <div class="answer-key">
+      <strong>הגייה:</strong> paradigm /ˈpær.ə.daɪm/ | persecution /ˌpɜː.sɪˈkjuː.ʃən/ | vulnerability /ˌvʌl.nər.əˈbɪl.ɪ.ti/ | obligation /ˌɒb.lɪˈɡeɪ.ʃən/<br><br>
+      <strong>פעילות:</strong> בקש מהתלמידים לחבר כל מילה לאחד מהנושאים: עבדות עתיקה / עבדות מודרנית / פליטים / מחויבות מוסרית.
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(0, document.getElementById('tab0'))">→ חזרה לקריאה</button>
+    <button class="btn btn-primary" onclick="markDone(1); showSection(2, document.getElementById('tab2'))">הבא: הבנת הנקרא ←</button>
+  </div>
+</div>
+
+<!-- SECTION 2: COMPREHENSION -->
+<div class="section" id="sec2">
+  <div class="card">
+    <div class="card-title"><span>✅</span> שאלות הבנת הנקרא</div>
+    <div class="instr-he">6 שאלות בחירה מרובה על הטקסט</div>
+    <div class="instr-tip">💡 בחר תשובה — תקבל פידבק מיידי</div>
+    <div id="quizContainer"></div>
+    <div class="score-box" id="scoreBox"><div class="score-big" id="scoreBig"></div><div class="score-label" id="scoreLabel"></div></div>
+  </div>
+  <div class="teacher-panel" id="tp2">
+    <h4>🎓 הערות מורה — הבנת הנקרא</h4>
+    <div class="answer-key" id="answerKey2"></div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(1, document.getElementById('tab1'))">→ חזרה לאוצר מילים</button>
+    <button class="btn btn-primary" onclick="markDone(2); showSection(3, document.getElementById('tab3'))">הבא: סיווג ←</button>
+  </div>
+</div>
+
+<!-- SECTION 3: CATEGORISE -->
+<div class="section" id="sec3">
+  <div class="card">
+    <div class="card-title"><span>🗂️</span> סיווג — Ancient Egypt / Modern World / Both</div>
+    <div class="instr-he">גרור כל משפט לקטגוריה המתאימה: מצרים העתיקה, העולם המודרני, או שניהם</div>
+    <div class="instr-tip">💡 לחץ על פריט ואז לחץ על הקטגוריה שאליה הוא שייך</div>
+    <div class="cat-bank" id="catBank"></div>
+    <div class="cat-grid">
+      <div class="cat-col">
+        <div class="cat-col-title cat-ancient">🏛️ Ancient Egypt</div>
+        <div class="cat-drop-zone" id="zone-ancient" onclick="dropToZone('ancient')"></div>
+      </div>
+      <div class="cat-col">
+        <div class="cat-col-title cat-modern">🌍 Modern World</div>
+        <div class="cat-drop-zone" id="zone-modern" onclick="dropToZone('modern')"></div>
+      </div>
+      <div class="cat-col">
+        <div class="cat-col-title cat-both">⚡ Both</div>
+        <div class="cat-drop-zone" id="zone-both" onclick="dropToZone('both')"></div>
+      </div>
+    </div>
+    <div class="score-box" id="catScoreBox"><div class="score-big" id="catScoreBig"></div><div class="score-label" id="catScoreLabel"></div></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkCat()">בדוק סיווג</button>
+      <button class="btn btn-secondary" onclick="resetCat()">אפס</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp3">
+    <h4>🎓 הערות מורה — סיווג</h4>
+    <div class="answer-key">
+      <strong>Ancient Egypt:</strong> Israelites forced to build cities for Pharaoh | Pharaoh refused to free the slaves | People fled across a desert to reach safety<br><br>
+      <strong>Modern World:</strong> Over 40 million people live in modern slavery | Refugees face closed borders and discrimination | Human trafficking operates within global supply chains<br><br>
+      <strong>Both:</strong> People are forced to work without pay or freedom | Vulnerable groups face persecution because of their identity | Freedom requires crossing borders and leaving home
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(2, document.getElementById('tab2'))">→ חזרה להבנת הנקרא</button>
+    <button class="btn btn-primary" onclick="markDone(3); showSection(4, document.getElementById('tab4'))">הבא: השלמת מילים ←</button>
+  </div>
+</div>
+
+<!-- SECTION 4: FILL IN THE BLANK -->
+<div class="section" id="sec4">
+  <div class="card">
+    <div class="card-title"><span>✏️</span> השלמת מילים</div>
+    <div class="instr-he">השלם כל משפט עם המילה המתאימה מבנק המילים</div>
+    <div class="instr-tip">💡 כתוב את המילה בדיוק כפי שהיא מופיעה בבנק</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.2rem;margin-bottom:1.4rem;font-size:.9rem;color:var(--muted);">
+      <strong style="color:var(--text);">בנק מילים:</strong>&nbsp;
+      <span style="color:var(--accent)">dignity &nbsp;·&nbsp; oppression &nbsp;·&nbsp; trafficking &nbsp;·&nbsp; vulnerable &nbsp;·&nbsp; persecution &nbsp;·&nbsp; discrimination &nbsp;·&nbsp; empathy &nbsp;·&nbsp; obligation</span>
+    </div>
+    <div id="fitbContainer"></div>
+    <div class="score-box" id="fitbScoreBox"><div class="score-big" id="fitbScoreBig"></div><div class="score-label" id="fitbScoreLabel"></div></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="checkFitb()">בדוק תשובות</button>
+      <button class="btn btn-secondary" onclick="resetFitb()">אפס</button>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp4">
+    <h4>🎓 הערות מורה — השלמת מילים</h4>
+    <div class="answer-key">
+      <strong>תשובות:</strong> 1. dignity &nbsp;2. oppression &nbsp;3. persecution &nbsp;4. vulnerable &nbsp;5. trafficking &nbsp;6. discrimination &nbsp;7. empathy &nbsp;8. obligation
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(3, document.getElementById('tab3'))">→ חזרה לסיווג</button>
+    <button class="btn btn-primary" onclick="markDone(4); showSection(5, document.getElementById('tab5'))">הבא: דיון וכתיבה ←</button>
+  </div>
+</div>
+
+<!-- SECTION 5: DISCUSSION + WRITING -->
+<div class="section" id="sec5">
+  <div class="card">
+    <div class="card-title"><span>💬</span> שאלות לדיון — Bloom's Taxonomy</div>
+    <div class="instr-he">8 שאלות דיון — מרמת זיכרון עד יצירה</div>
+    <div class="instr-tip">💡 דונו בזוגות. הצבעים מסמנים את רמת החשיבה</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>According to the text, how many people live in modern slavery today? What forms does it take?</div>
+    <div class="discussion-q"><span class="level-badge recall">Recall</span><br><br>What does the Haggadah instruct every person to do in every generation? Why is this instruction significant?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>The text says modern slavery "operates in the shadows." What does this mean? Why is hidden slavery harder to fight than the slavery in ancient Egypt?</div>
+    <div class="discussion-q"><span class="level-badge analysis">Analysis</span><br><br>How does the text connect the story of the Exodus to the modern refugee crisis? What are the similarities and differences?</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>"The struggle for freedom is never truly over." Do you agree with this statement? Use evidence from the text and your own knowledge to support your view.</div>
+    <div class="discussion-q"><span class="level-badge evaluate">Evaluate</span><br><br>The Haggadah says freedom is a "collective obligation." What does this mean in practice? What responsibilities do free people have toward those who are not free?</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Imagine you are writing a modern version of the Exodus story, set in today's world. Who are the "slaves"? Who is "Pharaoh"? What is the "promised land"? Write a brief outline (4–5 sentences).</div>
+    <div class="discussion-q"><span class="level-badge create">Create</span><br><br>Design a campaign poster (describe it in words) for an organisation fighting modern slavery. Include: a slogan, a visual image, and a call to action. Use at least two vocabulary words from this lesson.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>✍️</span> תרגיל כתיבה — תוצר ביניים</div>
+    <div class="writing-box">
+      <div class="writing-prompt">
+        <strong>Writing Task (80–100 words):</strong><br><br>
+        <em>"The struggle for freedom is never truly over."</em><br><br>
+        Do you <strong>agree or disagree</strong> with this statement? Write a well-structured argumentative paragraph. Use at least <strong>three vocabulary words</strong> from this lesson and refer to <strong>at least one specific example</strong> — ancient or modern.
+      </div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;direction:rtl;text-align:right;">
+        <strong style="color:var(--accent)">💡 טיפים לכתיבה:</strong>
+        <ul style="padding-right:1.2rem;margin-top:.4rem">
+          <li>הצג את עמדתך בבירור במשפט הראשון (I strongly agree/disagree...)</li>
+          <li>תמוך בדוגמה ספציפית מהטקסט או מהידע שלך</li>
+          <li>השתמש ב-3 מילים לפחות מאוצר המילים</li>
+          <li>סיים עם משפט מסכם חזק</li>
+        </ul>
+      </div>
+      <textarea class="writing-area" id="writingArea" placeholder="Write your response here (80–100 words)..." oninput="updateWordCount()"></textarea>
+      <div class="word-count-bar" id="wordCount">מילים: 0 / 80–100</div>
+    </div>
+  </div>
+  <div class="teacher-panel" id="tp5">
+    <h4>🎓 הערות מורה — דיון וכתיבה</h4>
+    <div class="answer-key">
+      <strong>Bloom's:</strong> Recall (1–2) → Analysis (3–4) → Evaluate (5–6) → Create (7–8)<br><br>
+      <strong>שפת גישור:</strong> <em>I strongly agree/disagree because… / The text demonstrates that… / A modern example of this is… / In conclusion…</em><br><br>
+      <strong>קישור לשיעור 5:</strong> שיעור 5 — ההגדה כספרות + תוצר סופי: כתיבת "הגדה מודרנית" אישית.
+    </div>
+  </div>
+  <div class="completion-banner" id="completionBanner">
+    <h2>🎉 סיימת את שיעור 4!</h2>
+    <p style="direction:rtl">כל הכבוד — חקרת את הקשר בין עבדות עתיקה לעולם המודרני.</p>
+    <div class="next-lesson-box">
+      <strong>שיעור 5 — The Haggadah: Storytelling, Memory & Final Project</strong><br>
+      <span style="font-size:.85rem;color:var(--muted)">ההגדה כספרות + תוצר סופי: כתיבת "הגדה מודרנית" אישית</span>
+      <div style="margin-top:1rem;text-align:center">
+        <a href="passover_lesson5.html" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#000;font-weight:700;font-size:.95rem;padding:.7rem 1.6rem;border-radius:10px;text-decoration:none" onmouseover="this.style.background='#f0b030'" onmouseout="this.style.background='var(--accent)'">עבור לשיעור 5 ←</a>
+      </div>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showSection(4, document.getElementById('tab4'))">→ חזרה להשלמת מילים</button>
+    <button class="btn btn-primary" onclick="markDone(5); document.getElementById('completionBanner').classList.add('show')">✓ סמן כהושלם</button>
+  </div>
+</div>
+</main>
+<div class="tooltip-box" id="tooltip"><div class="tooltip-word" id="ttWord"></div><div class="tooltip-def" id="ttDef"></div></div>
+<script>
+let teacherMode=false;
+const done=[false,false,false,false,false,false];
+function toggleTeacher(){teacherMode=!teacherMode;document.getElementById('teacherToggle').classList.toggle('active',teacherMode);document.getElementById('teacherLabel').textContent=teacherMode?'מצב מורה פעיל ✓':'מצב מורה';document.querySelectorAll('.teacher-panel').forEach(p=>p.classList.toggle('show',teacherMode));}
+function showSection(idx,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('sec'+idx).classList.add('active');btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function markDone(idx){done[idx]=true;const count=done.filter(Boolean).length;document.getElementById('progressBar').style.width=(count/done.length*100)+'%';document.getElementById('progressLabel').textContent=count+' / '+done.length+' חלקים הושלמו';document.getElementById('n'+idx).textContent='✓';document.getElementById('tab'+idx).classList.add('done');}
+const tooltip=document.getElementById('tooltip');
+document.querySelectorAll('.highlight').forEach(el=>{el.addEventListener('mouseenter',()=>{document.getElementById('ttWord').textContent=el.dataset.word;document.getElementById('ttDef').textContent=el.dataset.def;tooltip.classList.add('visible');});el.addEventListener('mousemove',e=>{tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY-10)+'px';});el.addEventListener('mouseleave',()=>tooltip.classList.remove('visible'));});
+const vocab=[
+  {word:'dignity',pos:'noun',hint:'being worthy of respect',def:'The state or quality of being worthy of honour or respect.',ex:'"The Exodus story is fundamentally about the dignity of every human being."'},
+  {word:'paradigm',pos:'noun',hint:'a model or example',def:'A typical example or pattern; a model that others follow.',ex:'"The Exodus has served as a paradigm for liberation movements throughout history."'},
+  {word:'oppression',pos:'noun',hint:'cruel unjust control',def:'Prolonged cruel or unjust treatment or control of a group.',ex:'"People around the world have used the Exodus story to resist oppression."'},
+  {word:'liberation',pos:'noun',hint:'being set free',def:'The action of setting someone free from imprisonment, slavery, or oppression.',ex:'"The civil rights movement drew inspiration from the story of liberation in Exodus."'},
+  {word:'trafficking',pos:'noun',hint:'illegal movement of people',def:'The illegal movement of people, typically for forced labour or exploitation.',ex:'"Human trafficking is one of the most serious forms of modern slavery."'},
+  {word:'vulnerable',pos:'adjective',hint:'easily harmed',def:'Susceptible to physical or emotional harm; in need of special care or protection.',ex:'"Migrants and children are among the most vulnerable to modern slavery."'},
+  {word:'persecution',pos:'noun',hint:'hostility due to identity',def:'Hostility and ill-treatment, especially because of race, religion, or political beliefs.',ex:'"Many refugees flee persecution in their home countries, just as the Israelites fled Egypt."'},
+  {word:'discrimination',pos:'noun',hint:'unfair treatment',def:'The unjust or prejudicial treatment of different categories of people.',ex:'"Refugees often face discrimination when trying to rebuild their lives in new countries."'},
+  {word:'empathy',pos:'noun',hint:'understanding others\' feelings',def:'The ability to understand and share the feelings of another person.',ex:'"The Haggadah calls for empathy — to feel as if you yourself left Egypt."'},
+  {word:'obligation',pos:'noun',hint:'a moral duty',def:'An act or course of action to which a person is morally or legally bound; a duty.',ex:'"The Haggadah teaches that freedom is not just a right — it is an obligation to help others."'},
+];
+const grid=document.getElementById('vocabGrid');
+vocab.forEach(v=>{const card=document.createElement('div');card.className='vocab-card';card.innerHTML=`<div class="vocab-inner"><div class="vocab-front"><div class="vocab-word">${v.word}</div><div class="vocab-pos">${v.pos}</div><div class="vocab-hint">${v.hint}</div><div class="flip-hint">לחץ להפיכה ↻</div></div><div class="vocab-back"><div class="vocab-def">${v.def}</div><div class="vocab-example">${v.ex}</div></div></div>`;card.addEventListener('click',()=>card.classList.toggle('flipped'));grid.appendChild(card);});
+const questions=[
+  {q:'According to the text, how many people live in modern slavery today?',opts:['Over 4 million','Over 40 million','Over 400 million','Over 100 million'],correct:1,explanation:'The text states: "over 40 million people today live in conditions of modern slavery."'},
+  {q:'What does the text say makes modern slavery different from ancient slavery?',opts:['Modern slavery is less severe','Modern slavery only affects adults','Modern slavery operates in the shadows, hidden within supply chains','Modern slavery is illegal everywhere'],correct:2,explanation:'The text states: "modern slavery often operates in the shadows, hidden within global supply chains and domestic households."'},
+  {q:'What parallel does the text draw between refugees and the Israelites?',opts:['Both groups were enslaved by Pharaoh','Both fled violence and persecution seeking safety and a new beginning','Both crossed the Red Sea','Both were led by a prophet'],correct:1,explanation:'The text states: "Like the Israelites in Egypt, many refugees flee violence, persecution, and poverty, seeking safety and a new beginning."'},
+  {q:'What does the Haggadah instruct every person to do?',opts:['Memorise the ten plagues','Fast for one day','See themselves as if they personally left Egypt','Donate to charity'],correct:2,explanation:'The text states: "each person is obligated to see themselves as if they personally left Egypt."'},
+  {q:'According to the text, what is the purpose of remembering one\'s own suffering?',opts:['To feel grateful for freedom','To take responsibility for the suffering of others','To celebrate the defeat of enemies','To understand history better'],correct:1,explanation:'The text states: "To remember one\'s own experience of suffering... is to take responsibility for the suffering of others."'},
+  {q:'The word "plight" (paragraph 3) means:',opts:['A promise or commitment','A dangerous or unfortunate situation','A type of migration route','A form of discrimination'],correct:1,explanation:'"Plight" means a dangerous, difficult, or unfortunate situation. The text uses it to describe the difficult situation of refugees.'},
+];
+let quizScore=0,quizAnswered=0;
+const container=document.getElementById('quizContainer'),answerKey=document.getElementById('answerKey2');
+let ansKeyHTML='<strong>מפתח תשובות:</strong><br>';
+const letters=['A','B','C','D'];
+questions.forEach((q,qi)=>{
+  ansKeyHTML+=`שאלה ${qi+1}: <strong>${letters[q.correct]}</strong> — ${q.explanation}<br><br>`;
+  const block=document.createElement('div');block.className='question-block';
+  block.innerHTML=`<div class="question-text"><span class="question-num">${qi+1}</span>${q.q}</div><div class="options" id="opts${qi}"></div><div class="feedback-msg" id="fb${qi}"></div>`;
+  container.appendChild(block);
+  const optsDiv=block.querySelector(`#opts${qi}`);
+  q.opts.forEach((opt,oi)=>{
+    const btn=document.createElement('button');btn.className='option-btn';
+    btn.innerHTML=`<span class="option-letter">${letters[oi]}</span>${opt}`;
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      optsDiv.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+      const fb=document.getElementById('fb'+qi);
+      if(oi===q.correct){btn.classList.add('correct');fb.textContent='✓ נכון! '+q.explanation;fb.className='feedback-msg show correct';quizScore++;}
+      else{btn.classList.add('wrong');optsDiv.querySelectorAll('.option-btn')[q.correct].classList.add('correct');fb.textContent='✗ לא מדויק. '+q.explanation;fb.className='feedback-msg show wrong';}
+      quizAnswered++;
+      if(quizAnswered===questions.length){const pct=Math.round(quizScore/questions.length*100);document.getElementById('scoreBig').textContent=quizScore+' / '+questions.length;document.getElementById('scoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 כדאי לחזור! ('+pct+'%)';document.getElementById('scoreBox').classList.add('show');}
+    });
+    optsDiv.appendChild(btn);
+  });
+});
+answerKey.innerHTML=ansKeyHTML;
+
+// Categorise
+const catItems=[
+  {text:'Israelites forced to build cities for Pharaoh',cat:'ancient'},
+  {text:'Pharaoh refused to free the slaves',cat:'ancient'},
+  {text:'People fled across a desert to reach safety',cat:'ancient'},
+  {text:'Over 40 million people live in modern slavery',cat:'modern'},
+  {text:'Refugees face closed borders and discrimination',cat:'modern'},
+  {text:'Human trafficking operates within global supply chains',cat:'modern'},
+  {text:'People are forced to work without pay or freedom',cat:'both'},
+  {text:'Vulnerable groups face persecution because of their identity',cat:'both'},
+  {text:'Freedom requires crossing borders and leaving home',cat:'both'},
+];
+let selectedItem=null;
+function renderCatBank(){
+  const bank=document.getElementById('catBank');
+  bank.innerHTML='<strong style="color:var(--text);font-size:.85rem;margin-right:.5rem">פריטים:</strong>';
+  catItems.forEach((item,i)=>{
+    if(item.placed)return;
+    const el=document.createElement('div');el.className='cat-item';el.textContent=item.text;el.dataset.idx=i;
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.cat-item').forEach(e=>e.style.borderColor='');
+      selectedItem=i;el.style.borderColor='var(--accent)';
+    });
+    bank.appendChild(el);
+  });
+}
+function dropToZone(zone){
+  if(selectedItem===null)return;
+  catItems[selectedItem].placed=zone;
+  const zoneEl=document.getElementById('zone-'+zone);
+  const el=document.createElement('div');el.className='cat-item';el.textContent=catItems[selectedItem].text;el.dataset.idx=selectedItem;
+  el.addEventListener('click',()=>{catItems[selectedItem].placed=null;el.remove();renderCatBank();selectedItem=null;});
+  zoneEl.appendChild(el);
+  selectedItem=null;
+  renderCatBank();
+}
+function checkCat(){
+  let correct=0;
+  ['ancient','modern','both'].forEach(zone=>{
+    document.getElementById('zone-'+zone).querySelectorAll('.cat-item').forEach(el=>{
+      const idx=parseInt(el.dataset.idx);
+      el.classList.remove('correct-cat','wrong-cat');
+      if(catItems[idx].cat===zone){el.classList.add('correct-cat');correct++;}
+      else el.classList.add('wrong-cat');
+    });
+  });
+  const pct=Math.round(correct/catItems.length*100);
+  document.getElementById('catScoreBig').textContent=correct+' / '+catItems.length;
+  document.getElementById('catScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';
+  document.getElementById('catScoreBox').classList.add('show');
+}
+function resetCat(){catItems.forEach(i=>i.placed=null);['ancient','modern','both'].forEach(z=>document.getElementById('zone-'+z).innerHTML='');renderCatBank();document.getElementById('catScoreBox').classList.remove('show');}
+renderCatBank();
+
+const fitbData=[
+  {before:'Every human being deserves to be treated with',blank:'dignity',after:', regardless of their background or status.'},
+  {before:'The Exodus story has served as a model for resisting',blank:'oppression',after:'in many different cultures and time periods.'},
+  {before:'Many refugees flee',blank:'persecution',after:'in their home countries, hoping to find safety and freedom elsewhere.'},
+  {before:'Children and migrants are among the most',blank:'vulnerable',after:'groups in society, often targeted by criminal networks.'},
+  {before:'Human',blank:'trafficking',after:'is a modern form of slavery that operates across international borders.'},
+  {before:'Refugees often face',blank:'discrimination',after:'when they arrive in new countries, making it hard to rebuild their lives.'},
+  {before:'The Haggadah calls for',blank:'empathy',after:'— to feel the suffering of others as if it were your own.'},
+  {before:'Freedom, the text argues, is not just a right — it is an',blank:'obligation',after:'to help those who are not yet free.'},
+];
+const fitbCont=document.getElementById('fitbContainer');
+fitbData.forEach((item,i)=>{const p=document.createElement('div');p.className='fitb-sentence';p.innerHTML=`<strong>${i+1}.</strong> ${item.before} <input class="blank-input" id="fitb${i}" type="text" autocomplete="off" spellcheck="false" placeholder="..."> ${item.after}`;fitbCont.appendChild(p);});
+function checkFitb(){let correct=0;fitbData.forEach((item,i)=>{const inp=document.getElementById('fitb'+i);const val=inp.value.trim().toLowerCase();inp.classList.remove('correct','wrong');if(val===item.blank.toLowerCase()){inp.classList.add('correct');correct++;}else inp.classList.add('wrong');});const pct=Math.round(correct/fitbData.length*100);document.getElementById('fitbScoreBig').textContent=correct+' / '+fitbData.length;document.getElementById('fitbScoreLabel').textContent=pct>=80?'🌟 מצוין! ('+pct+'%)':pct>=60?'👍 כל הכבוד! ('+pct+'%)':'📚 נסה שוב! ('+pct+'%)';document.getElementById('fitbScoreBox').classList.add('show');}
+function resetFitb(){fitbData.forEach((_,i)=>{const inp=document.getElementById('fitb'+i);inp.value='';inp.classList.remove('correct','wrong');});document.getElementById('fitbScoreBox').classList.remove('show');}
+function updateWordCount(){const text=document.getElementById('writingArea').value.trim();const count=text?text.split(/\s+/).length:0;const el=document.getElementById('wordCount');el.textContent='מילים: '+count+' / 80–100';el.style.color=(count>=80&&count<=110)?'var(--green)':count>110?'var(--red)':'var(--muted)';}
+</script>
+</body>
+</html>
